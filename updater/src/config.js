@@ -164,6 +164,9 @@ export function initConfig() {
   let connected = false;
   let configLoaded = false;
   let configWait = null;
+  let transportName = '-';
+  let rxBytes = 0;
+  let rxLines = 0;
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
 
@@ -273,6 +276,7 @@ export function initConfig() {
 
   function feedBytes(bytes) {
     if (!bytes || !bytes.length) return;
+    rxBytes += bytes.length;
     rxBuffer += decoder.decode(bytes, { stream: true });
     let i;
     while ((i = rxBuffer.indexOf('\n')) >= 0) {
@@ -363,6 +367,7 @@ export function initConfig() {
   function handleLine(line) {
     line = line.trim();
     if (!line) return;
+    rxLines++;
     log('← ' + line);
     let msg;
     try {
@@ -388,6 +393,9 @@ export function initConfig() {
     }
     try {
       setEnabled(false);
+      transportName = 'Bluetooth';
+      rxBytes = 0;
+      rxLines = 0;
       setConn('กำลังเลือกอุปกรณ์…');
       device = await navigator.bluetooth.requestDevice({
         filters: [{ namePrefix: 'T-Echo' }],
@@ -415,13 +423,14 @@ export function initConfig() {
       await send({ cmd: 'get' });
       await sleep(400);
       await send({ cmd: 'status' });
-      if (!(await waitForConfig(3000))) {
-        setConn('เชื่อมต่อ Bluetooth แล้ว แต่ไม่ได้รับ config — ดู Log ด้านล่าง หรือกดอ่านค่าอีกครั้ง', 'err');
+      if (!(await waitForConfig(10000))) {
+        setConn(`เชื่อมต่อ Bluetooth แล้ว แต่ไม่ได้รับ config (${transportName}, rx ${rxBytes} bytes / ${rxLines} lines) — คัดลอก Log ส่งมาได้`, 'err');
       }
     } catch (e) {
       const m = e && e.message ? e.message : String(e);
       setConn(m.includes('GATT Server is disconnected') ? 'GATT หลุด — Pair อุปกรณ์ใน Bluetooth ของระบบก่อน (PIN 123456) แล้ว refresh' : 'เชื่อมต่อไม่สำเร็จ: ' + m, 'err');
       log('error: ' + (e && e.stack ? e.stack : e));
+      rxChar = txChar = null;
       setEnabled(false);
     }
   }
@@ -473,13 +482,16 @@ export function initConfig() {
       setConn('เบราว์เซอร์นี้ไม่รองรับ Web Serial — ใช้ Chrome/Edge บนคอมพิวเตอร์', 'err');
       return;
     }
+    rxChar = txChar = null;
     if (device && device.gatt.connected) {
       bleDisconnecting = true;
       device.gatt.disconnect();
-      rxChar = txChar = null;
     }
     try {
       setEnabled(false);
+      transportName = 'USB Serial';
+      rxBytes = 0;
+      rxLines = 0;
       setConn('กำลังเลือกพอร์ต USB…');
       const port = await navigator.serial.requestPort();
       await port.open({ baudRate: 115200 });
@@ -494,8 +506,8 @@ export function initConfig() {
       await send({ cmd: 'get' });
       await sleep(400);
       await send({ cmd: 'status' });
-      if (!(await waitForConfig(3000))) {
-        setConn('เชื่อมต่อ USB แล้ว แต่ไม่ได้รับ config — ตรวจว่าเลือกพอร์ต T-Echo (ไม่ใช่ bootloader) และดู Log', 'err');
+      if (!(await waitForConfig(10000))) {
+        setConn(`เชื่อมต่อ USB แล้ว แต่ไม่ได้รับ config (${transportName}, rx ${rxBytes} bytes / ${rxLines} lines) — ตรวจพอร์ตและคัดลอก Log ส่งมา`, 'err');
       }
     } catch (e) {
       const m = e && e.message ? e.message : String(e);
@@ -564,13 +576,15 @@ export function initConfig() {
 
   async function readAll() {
     configLoaded = false;
+    rxBytes = 0;
+    rxLines = 0;
     const save = $('cfgSave');
     if (save) save.disabled = true;
     await send({ cmd: 'get' });
     await sleep(300);
     await send({ cmd: 'status' });
-    if (!(await waitForConfig(3000))) {
-      setConn('อ่านค่าไม่สำเร็จ: ไม่ได้รับ config ภายใน 3 วินาที — ดู Log และตรวจพอร์ต/สาย', 'err');
+    if (!(await waitForConfig(10000))) {
+      setConn(`อ่านค่าไม่สำเร็จ: ไม่ได้รับ config ภายใน 10 วินาที (${transportName}, rx ${rxBytes} bytes / ${rxLines} lines) — คัดลอก Log ส่งมา`, 'err');
     }
   }
 
@@ -637,6 +651,14 @@ export function initConfig() {
   $('cfgBeacon').addEventListener('click', sendBeacon);
   $('cfgStatusBtn').addEventListener('click', async () => {
     try { await send({ cmd: 'status' }); } catch (e) { setConn(e.message, 'err'); }
+  });
+  $('cfgCopyLog').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(logEl.textContent);
+      setConn('คัดลอก Log แล้ว — วางส่งมาได้เลย', 'ok');
+    } catch (e) {
+      setConn('คัดลอก Log ไม่สำเร็จ: ' + e.message, 'err');
+    }
   });
   $('cfgExport').addEventListener('click', exportConfig);
   $('cfgImport').addEventListener('change', (e) => {
