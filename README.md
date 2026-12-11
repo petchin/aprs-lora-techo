@@ -19,6 +19,7 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 | Firmware | UF2 (USB drag & drop) | DFU ZIP (Serial / BLE OTA) |
 |---|---|---|
 | Full (F4LEK/EA2OY base) | [Full-b118.uf2](firmware/APRS-TH-TEcho-Plus-Full-b118.uf2) | [Full-b118-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b118-dfu.zip) |
+| Full **S140 v6** (older bootloader) | [Full-b118-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b118-s140v6.uf2) | [Full-b118-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b118-s140v6-dfu.zip) |
 | Minimal (ESP32APRS_LoRa port) | [Min-0.1.1.uf2](firmware/APRS-TH-TEcho-Plus-Min-0.1.1.uf2) | [Min-0.1.1-dfu.zip](firmware/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip) |
 
 SHA256:
@@ -77,8 +78,7 @@ SoftDevice + bootloader + application. See the device manual.
 
 ## Important notes
 
-- The images target **SoftDevice S140 7.x** (`softdevice_req 0x0123`).
-  For an S140 6.1.1 board, build with the `techo`/`techo_plus` (v6) environment.
+- The main images target **SoftDevice S140 7.x**. The separate **S140 v6** files are for boards whose `INFO_UF2.TXT` says S140 6.1.1.
 - Back up `CURRENT.UF2` from the DFU drive before the first flash.
 - BLE OTA must be started from the device (menu/button/CLI); the normal
   application does not advertise the DFU service.
