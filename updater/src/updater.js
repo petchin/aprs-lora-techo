@@ -21,6 +21,8 @@ export function initUpdater() {
   let selectedDfu = null;
   if (!statusEl || !devicesEl) return;
 
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
   let manifest = null;
   let busy = false;
 
@@ -69,9 +71,11 @@ export function initUpdater() {
           <span class="ver">${d.version}</span>
         </div>
         <div class="device-sub">DFU .zip · SHA256 ${d.sha256.slice(0, 12)}…</div>
-        <button data-key="${key}">Connect &amp; Update</button>
+        <button data-key="${key}">Connect &amp; Update (BLE)</button>
+        <button class="alt" data-usb="${key}">USB UF2</button>
       `;
-      card.querySelector('button').addEventListener('click', () => update(d));
+      card.querySelector('button[data-key]').addEventListener('click', () => update(d));
+      card.querySelector('button[data-usb]').addEventListener('click', () => updateUsb(d));
       devicesEl.appendChild(card);
     }
   }
@@ -177,6 +181,82 @@ export function initUpdater() {
     }
   }
 
+
+  async function enterUsbDfu() {
+    if (!navigator.serial) {
+      setStatus('เบราว์เซอร์นี้ไม่รองรับ Web Serial — ใช้ Chrome/Edge บนคอมพิวเตอร์', 'err');
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    let port = null;
+    try {
+      setStatus('เลือกพอร์ต USB ของ T-Echo (โหมดแอป)…');
+      port = await navigator.serial.requestPort();
+      await port.open({ baudRate: 115200 });
+      try { await port.setSignals({ dataTerminalReady: true, requestToSend: true }); } catch {}
+      const writer = port.writable.getWriter();
+      await writer.write(new TextEncoder().encode('dfu confirm\n'));
+      writer.releaseLock();
+      setStatus('ส่งคำสั่งเข้า UF2 แล้ว — รอไดรฟ์ NICENANO/TECHOBOOT แล้วกด “USB UF2”', 'ok');
+      log('USB: sent dfu confirm');
+      await sleep(1500);
+    } catch (e) {
+      const m = e && e.message ? e.message : String(e);
+      setStatus('สั่งเข้า UF2 ไม่สำเร็จ: ' + m, 'err');
+      log('USB DFU error: ' + (e && e.stack ? e.stack : e));
+    } finally {
+      if (port) { try { await port.close(); } catch {} }
+      busy = false;
+      devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    }
+  }
+
+  async function updateUsb(deviceInfo) {
+    if (busy) return;
+    if (!window.showDirectoryPicker) {
+      setStatus('เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์/ไดรฟ์ — ใช้ Chrome/Edge บนคอมพิวเตอร์ หรือลาก .uf2 ลงไดรฟ์เอง', 'err');
+      return;
+    }
+    if (!deviceInfo || !deviceInfo.uf2) {
+      setStatus('manifest ไม่มีไฟล์ .uf2 สำหรับเวอร์ชันนี้', 'err');
+      return;
+    }
+    busy = true;
+    barEl.style.width = '0%';
+    progressEl.textContent = '';
+    devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    try {
+      setStatus('เลือกไดรฟ์ UF2 (NICENANO / TECHOBOOT / NRF52) ในหน้าต่างที่เปิด…');
+      // Debe llamarse sin await antes (gesto de usuario).
+      const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+      if (!/NICENANO|TECHOBOOT|NRF52|UF2/i.test(dir.name || '')) {
+        if (!confirm(`ไดรฟ์ที่เลือกชื่อ "${dir.name || '?'}" ไม่ดูเหมือนไดรฟ์ UF2 ของ T-Echo. ดำเนินการต่อหรือไม่?`)) {
+          throw new Error('ยกเลิก: ไม่ใช่ไดรฟ์ UF2');
+        }
+      }
+      setStatus('ดาวน์โหลด .uf2…');
+      const buf = await fetchPackage(deviceInfo.uf2);
+      setStatus('กำลังเขียน firmware.uf2 ลงไดรฟ์…');
+      const fh = await dir.getFileHandle('firmware.uf2', { create: true });
+      const w = await fh.createWritable();
+      await w.write(buf);
+      await w.close();
+      setProgress(1, 1);
+      setStatus('เขียน .uf2 สำเร็จ — บอร์ดจะรีสตาร์ทเอง', 'ok');
+      log('USB UF2: wrote firmware.uf2 (' + buf.byteLength + ' bytes)');
+    } catch (e) {
+      const m = e && e.message ? e.message : String(e);
+      if (e && e.name === 'AbortError') setStatus('ยกเลิกการเลือกไดรฟ์', 'err');
+      else setStatus('USB UF2 ไม่สำเร็จ: ' + m, 'err');
+      log('USB UF2 error: ' + (e && e.stack ? e.stack : e));
+    } finally {
+      busy = false;
+      devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    }
+  }
+
   async function testConnection() {
     if (!navigator.bluetooth) {
       setTest('เบราว์เซอร์ไม่รองรับ Web Bluetooth', 'err');
@@ -253,6 +333,7 @@ export function initUpdater() {
   }
 
   $('testDfu').addEventListener('click', testConnection);
+  $('enterUsbDfu').addEventListener('click', enterUsbDfu);
   $('backupCfg').addEventListener('click', backupConfig);
 
   loadManifest();

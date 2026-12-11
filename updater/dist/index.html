@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-BJ-_FQiF.js"></script>
+  <script type="module" crossorigin src="./assets/index-CHR2nKke.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-XC-166DG.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
         พร้อม RSSI, BME280 และสถานะแบตเตอรี่
       </p>
       <div id="version" class="version">กำลังตรวจเวอร์ชัน firmware…</div>
-      <div class="version-note">BLE Tools v3.0 · คู่มือ v1.14 · Full b122 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
+      <div class="version-note">BLE Tools v3.1 · คู่มือ v1.15 · Full b123 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
     </section>
 
     <div class="tabs" role="tablist">
@@ -46,7 +46,10 @@
             <li><b>Minimal:</b> กดปุ่ม <b>User</b> ค้างไว้ <b>3 วินาที</b> (หรือสั่ง <code>ota</code> ทาง USB)</li>
             <li>บอร์ดจะรีสตาร์ทและโฆษณาชื่อ <code>AdaDFU</code></li>
           </ul>
-          <p class="hint">ถ้าไม่เห็นอุปกรณ์ ให้กด Reset 2 ครั้งเพื่อเข้า UF2/DFU แล้วใช้สาย USB แทน</p>
+          <div class="actions">
+            <button id="enterUsbDfu" class="alt">เชื่อม USB → เข้าโหมด UF2</button>
+          </div>
+          <p class="hint">ถ้าไม่เห็นอุปกรณ์ ให้กด Reset 2 ครั้งเพื่อเข้า UF2/DFU แล้วใช้สาย USB แทน — หรือกดปุ่ม USB นี้เพื่อส่งคำสั่ง <code>dfu confirm</code> ทางสาย</p>
         </div>
 
         <div class="card">
@@ -65,8 +68,9 @@
             <div class="loading">กำลังโหลดรายการ…</div>
           </div>
           <div class="actions">
-            <button id="testDfu" class="alt">ทดสอบเชื่อมต่อ DFU</button>
+            <button id="testDfu" class="alt">ทดสอบเชื่อมต่อ DFU (BLE)</button>
           </div>
+          <p class="hint"><b>USB UF2:</b> กด Reset 2 ครั้ง → เลือกไดรฟ์ <code>NICENANO</code>/<code>TECHOBOOT</code> → หน้าเว็บจะเขียน <code>firmware.uf2</code> ให้เอง (Chrome/Edge บนคอมพิวเตอร์)</p>
           <div id="testStatus" class="status"></div>
           <div id="status" class="status">กำลังเตรียม…</div>
           <div class="bar"><div id="bar"></div></div>
@@ -78,10 +82,10 @@
         <h2>ดาวน์โหลดไฟล์ firmware</h2>
         <p>ดาวน์โหลดเก็บไว้แฟลชผ่าน USB หรือสำรองไว้กู้คืน</p>
         <div class="actions">
-          <a class="btn" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b122.uf2" download>Full .uf2 (b122, S140 v7)</a>
-          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b122-s140v6.uf2" download>Full .uf2 (b122, S140 v6)</a>
-          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b122-s140v6-dfu.zip" download>Full DFU .zip (v6)</a>
-          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b122-dfu.zip" download>Full DFU .zip (v7)</a>
+          <a class="btn" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b123.uf2" download>Full .uf2 (b123, S140 v7)</a>
+          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b123-s140v6.uf2" download>Full .uf2 (b123, S140 v6)</a>
+          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b123-s140v6-dfu.zip" download>Full DFU .zip (v6)</a>
+          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b123-dfu.zip" download>Full DFU .zip (v7)</a>
           <a class="btn" href="/downloads/min/APRS-TH-TEcho-Plus-Min-0.1.1.uf2" download>Minimal .uf2 (0.1.1)</a>
           <a class="btn alt" href="/downloads/min/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip" download>Minimal DFU .zip</a>
         </div>
