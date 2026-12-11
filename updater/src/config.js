@@ -164,6 +164,8 @@ export function initConfig() {
   let connected = false;
   let configLoaded = false;
   let configWait = null;
+  let saveWait = null;
+  let lastConfig = null;
   let transportName = '-';
   let rxBytes = 0;
   let rxLines = 0;
@@ -300,6 +302,45 @@ export function initConfig() {
     });
   }
 
+  function waitForSave(ms) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        saveWait = null;
+        resolve(null);
+      }, ms);
+      saveWait = (msg) => {
+        clearTimeout(timer);
+        saveWait = null;
+        resolve(msg);
+      };
+    });
+  }
+
+  async function sendWait(obj, ms = 10000) {
+    const pending = waitForSave(ms);
+    await send(obj);
+    const msg = await pending;
+    if (!msg) throw new Error('ไม่ได้รับการตอบกลับจากเครื่อง');
+    return msg;
+  }
+
+  function splitConfig(cfg) {
+    // BLE input line is 1024 bytes in the firmware. Keep each `set` well below
+    // that so a full-config save cannot be truncated into invalid JSON.
+    const chunks = [];
+    let cur = {};
+    for (const [key, value] of Object.entries(cfg)) {
+      const probe = { ...cur, [key]: value };
+      if (JSON.stringify({ cmd: 'set', config: probe }).length > 850 && Object.keys(cur).length) {
+        chunks.push(cur);
+        cur = {};
+      }
+      cur[key] = value;
+    }
+    if (Object.keys(cur).length) chunks.push(cur);
+    return chunks;
+  }
+
   function applyConfig(cfg) {
     if (!cfg) return;
     document.querySelectorAll('[data-cfg-key]').forEach((el) => {
@@ -317,6 +358,7 @@ export function initConfig() {
       }
     }
     configLoaded = true;
+    lastConfig = cfg;
     const save = $('cfgSave');
     if (save) save.disabled = !connected;
     if (configWait) {
@@ -377,6 +419,11 @@ export function initConfig() {
     }
     if (msg.config) applyConfig(msg.config);
     if (msg.status) applyStatus(msg.status);
+    if (saveWait && (msg.persisted !== undefined || msg.ok === false || msg.error)) {
+      const done = saveWait;
+      saveWait = null;
+      done(msg);
+    }
     if (msg.ok === false && msg.error) setConn('อุปกรณ์ตอบกลับ: ' + msg.error, 'err');
   }
 
@@ -576,8 +623,26 @@ export function initConfig() {
 
   async function saveConfig() {
     try {
-      await send({ cmd: 'set', config: collectConfig() });
-      setConn('บันทึกแล้ว', 'ok');
+      const full = collectConfig();
+      const diff = {};
+      for (const [key, value] of Object.entries(full)) {
+        if (!lastConfig || JSON.stringify(lastConfig[key]) !== JSON.stringify(value)) {
+          diff[key] = value;
+        }
+      }
+      if (Object.keys(diff).length === 0) {
+        setConn('ไม่มีการเปลี่ยนแปลง — ยังไม่ได้เขียนลงเครื่อง', 'ok');
+        return;
+      }
+      const chunks = splitConfig(diff);
+      setConn(`กำลังบันทึก ${chunks.length} ส่วน…`);
+      for (let i = 0; i < chunks.length; i++) {
+        const msg = await sendWait({ cmd: 'set', config: chunks[i] }, 10000);
+        if (msg.ok === false) throw new Error(msg.error || 'เครื่องปฏิเสธค่า');
+        if (msg.persisted === false) throw new Error('เครื่องรับค่าแล้วแต่เขียน flash ไม่สำเร็จ');
+        if (chunks.length > 1) setConn(`บันทึกแล้ว ${i + 1}/${chunks.length}`, 'ok');
+      }
+      setConn('บันทึกและเขียนลงเครื่องแล้ว', 'ok');
     } catch (e) {
       setConn('บันทึกไม่สำเร็จ: ' + e.message, 'err');
     }
@@ -681,5 +746,4 @@ export function initConfig() {
     } catch (e) {
       setConn('รีสตาร์ทไม่สำเร็จ: ' + e.message, 'err');
     }
-  });
-}
+  });}
