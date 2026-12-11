@@ -451,6 +451,15 @@ export function initConfig() {
   }
 
   async function serialReadLoop(port) {
+    // Some Web Serial stacks expose `readable` a moment after open(). Wait for
+    // it instead of silently exiting with a port that looks connected.
+    for (let i = 0; i < 30 && !port.readable; i++) await sleep(100);
+    if (!port.readable) {
+      log('USB: port.readable ไม่พร้อมหลังเปิดพอร์ต');
+      setConn('USB เปิดพอร์ตแล้วแต่ยังอ่านไม่ได้ — ถอด/เสียบใหม่หรือเลือกพอร์ตอื่น', 'err');
+      return;
+    }
+    log('USB: เริ่มอ่าน stream แล้ว');
     try {
       while (port.readable) {
         const reader = port.readable.getReader();
@@ -499,7 +508,7 @@ export function initConfig() {
       serialPort = port;
       rxBuffer = '';
       serialReadLoop(port);
-      await sleep(1200);
+      await sleep(1600);
       setEnabled(true);
       setConn('เชื่อมต่อ USB แล้ว (115200)', 'ok');
       log('USB Serial @115200');

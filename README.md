@@ -9,7 +9,8 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 - Default mode: **Digi + Tracker (mode 2)** — existing configs are migrated once on update
 - Bluetooth is **OFF by default** for boot safety; enable it in the device menu or over USB Serial
 - BLE Tools v3.0 exposes **all user-adjustable settings** over Bluetooth or USB Serial
-- Header icons: BLE while advertising, satellite when GPS has a fix
+- Header icons: 16x16 BLE while advertising, satellite when GPS has a fix
+- Clock scene: large local date/time (UTC+7) plus UTC
 - License: **GPL-3.0**
 
 > This repository is the update channel used by
@@ -22,17 +23,17 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 
 | Firmware | UF2 (USB drag & drop) | DFU ZIP (Serial / BLE OTA) |
 |---|---|---|
-| Full **S140 v6** (primary) | [Full-b121-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b121-s140v6.uf2) | [Full-b121-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b121-s140v6-dfu.zip) |
-| Full **S140 v7** (optional) | [Full-b121.uf2](firmware/APRS-TH-TEcho-Plus-Full-b121.uf2) | [Full-b121-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b121-dfu.zip) |
+| Full **S140 v6** (primary) | [Full-b122-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b122-s140v6.uf2) | [Full-b122-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b122-s140v6-dfu.zip) |
+| Full **S140 v7** (optional) | [Full-b122.uf2](firmware/APRS-TH-TEcho-Plus-Full-b122.uf2) | [Full-b122-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b122-dfu.zip) |
 | Minimal (ESP32APRS_LoRa port) | [Min-0.1.1.uf2](firmware/APRS-TH-TEcho-Plus-Min-0.1.1.uf2) | [Min-0.1.1-dfu.zip](firmware/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip) |
 
 SHA256:
 
 ```
-0886036ae276a2f906f432b6e11c231cb3a00c09bdf9bb1a982e9257a36bd9e6  Full-b121-s140v6-dfu.zip
-2476c993ec2609c3ace4bebf068c389a6ba7e4de4b6818d74e5bf9da45f31924  Full-b121-dfu.zip
-d1edb965f975d3af924315b1f6653ddec64cb2fdd692eff83e791e1be1632df2  Full-b121-s140v6.uf2
-d094ed32f54afcb02d648291da7bc1ec80460890eb525765d0eb721538933a09  Full-b121.uf2
+40f710e8a2e38560d6fd9b710f53573c0ac4d0881002dd1ffefed52b7822ba4a  Full-b122-s140v6-dfu.zip
+946af5c837a25f8c9cef0fe2d8c56c9efef2ad06dfe9f993d37459f784f6a6b9  Full-b122-dfu.zip
+9aa91ab497d571a4586715920ea93a8c75d4f26f8b62cb269d8001238d0dcfac  Full-b122-s140v6.uf2
+1f8b777800f2b2dee7689f0c9e5016616519f1f1743f8463f810620fff12d284  Full-b122.uf2
 3b572e9feddb527bc7201992e743c8946a26c37638ec418260595004d1e30cb8  Min-0.1.1-dfu.zip
 5ec789c5f190e165d26873f9a15a3424e2d3433291933398e68cd8c506b489c8  Min-0.1.1.uf2
 ```
@@ -103,7 +104,7 @@ config response. The grouped editor covers:
 
 ```bash
 python3 -m pip install --user adafruit-nrfutil
-adafruit-nrfutil dfu serial -pkg APRS-TH-TEcho-Plus-Full-b121-dfu.zip -p /dev/ttyACM0 -b 115200
+adafruit-nrfutil dfu serial -pkg APRS-TH-TEcho-Plus-Full-b122-dfu.zip -p /dev/ttyACM0 -b 115200
 ```
 
 ### 4. SWD / J-Link recovery

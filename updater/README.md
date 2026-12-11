@@ -14,8 +14,9 @@ Important profile behaviour:
   factory values (# and /).
 
 Transports: Bluetooth LE (PIN 123456) and USB Serial (115200 backup).
-USB open asserts DTR/RTS; a 10-second timeout reports received bytes/lines.
-A live BLE state row shows off / advertising / connected / error.
+USB open asserts DTR/RTS and waits for the readable stream; a 10-second timeout
+reports received bytes/lines. A live BLE state row shows off / advertising /
+connected / error. The log has a Copy log button.
 
 Deploy `dist/` to `https://aprs-lora.pizones.com/tools/`.
 
