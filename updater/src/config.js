@@ -25,8 +25,8 @@ const CFG_GROUPS = [
       { key: 'comment', label: 'Comment (beacon)', type: 'text', maxlength: 63, placeholder: 'APRS-TH T-Echo Plus 433.775', value: 'APRS-TH T-Echo Plus 433.775', wide: true },
       { key: 'msgText', label: 'ข้อความด่วน (Quick message)', type: 'text', maxlength: 47, wide: true },
       { key: 'msgRetries', label: 'Retries', type: 'int', min: 0, max: 5, step: 1, value: 3, help: 'จำนวนครั้งที่ส่งซ้ำเมื่อไม่มี ACK' },
-      { key: 'symbol', label: 'Symbol code', type: 'text', maxlength: 1, placeholder: '#', value: '#', skipEmpty: true, help: 'รหัสไอคอน APRS 1 ตัวอักษร' },
-      { key: 'overlay', label: 'Overlay / table', type: 'text', maxlength: 1, placeholder: '/', value: '/', skipEmpty: true, help: '/, \\, 0-9 หรือ A-Z' },
+      { key: 'symbol', label: 'Symbol code', type: 'text', maxlength: 1, placeholder: '#', value: '#', skipEmpty: true, help: 'รหัสไอคอน APRS 1 ตัวอักษร — ถ้าใช้ไอคอนตามโปรไฟล์ ให้คง #' },
+      { key: 'overlay', label: 'Overlay / table', type: 'text', maxlength: 1, placeholder: '/', value: '/', skipEmpty: true, help: '/, \\, 0-9 หรือ A-Z — ถ้าใช้ไอคอนตามโปรไฟล์ ให้คง /' },
       { key: 'beaconInterval', label: 'Beacon interval', type: 'int', min: 15, max: 240, step: 5, value: 30, help: 'นาที (ขั้นต่ำ 15)' },
       { key: 'latitude', label: 'Latitude', type: 'float', min: -90, max: 90, step: 0.000001, value: 0, help: 'ละติจูดคงที่ (ถ้าไม่ใช้ GPS)' },
       { key: 'longitude', label: 'Longitude', type: 'float', min: -180, max: 180, step: 0.000001, value: 0, help: 'ลองจิจูดคงที่' },
@@ -84,7 +84,7 @@ const CFG_GROUPS = [
       { key: 'trackerIntervalSecs', label: 'Tracker interval', type: 'int', min: 10, max: 3600, step: 10, value: 120, help: 'วินาที' },
       { key: 'trackerMinDistanceM', label: 'Min distance', type: 'int', min: 0, max: 5000, step: 50, value: 150, help: 'เมตร (0 = ปิด)' },
       { key: 'trackerMinSpacing', label: 'Min spacing', type: 'int', min: 10, max: 120, step: 5, value: 30, help: 'วินาที' },
-      { key: 'smartBeaconPreset', label: 'SmartBeacon', type: 'select', numeric: 'int', value: '3', options: [
+      { key: 'smartBeaconPreset', label: 'โปรไฟล์ปัจจุบัน', type: 'select', numeric: 'int', value: '3', help: 'Walking/Bike/Car — เปลี่ยนแล้ว SSID และไอคอนจะตามโปรไฟล์', options: [
         { value: '0', label: 'No profile (fixed/digi)' },
         { value: '1', label: 'Walking' },
         { value: '2', label: 'Bike' },
@@ -210,11 +210,11 @@ export function initConfig() {
       <div class="cfgprofile">
         <h4>โปรไฟล์ ${i} — ${PROFILE_NAMES[i]}</h4>
         <div class="cfggrid">
-          <label>SSID <span class="hint">0–15</span><input type="number" min="0" max="15" step="1" data-profile="${i}" data-pkey="ssid" value="${PROFILE_DEFAULT_SSID[i]}" /></label>
+          <label>SSID <span class="hint">0 = ใช้ callsign หลัก, 1–15 = แทน SSID</span><input type="number" min="0" max="15" step="1" data-profile="${i}" data-pkey="ssid" value="${PROFILE_DEFAULT_SSID[i]}" /></label>
           <label>Slow (s) <input type="number" min="0" max="3600" step="1" data-profile="${i}" data-pkey="slowSec" value="0" /></label>
           <label>Fast (s) <input type="number" min="0" max="3600" step="1" data-profile="${i}" data-pkey="fastSec" value="0" /></label>
           <label>Dist (m) <input type="number" min="0" max="5000" step="10" data-profile="${i}" data-pkey="distM" value="0" /></label>
-          <label>ไอคอน APRS <span class="hint">เช่น /# /[ /b /&gt;</span><input type="text" maxlength="2" data-profile="${i}" data-pkey="symbol" value="${PROFILE_DEFAULT_SYMBOL[i]}" /></label>
+          <label>ไอคอน APRS <span class="hint">ใช้เมื่อ Symbol/Overlay หลักเป็น # และ /</span><input type="text" maxlength="2" data-profile="${i}" data-pkey="symbol" value="${PROFILE_DEFAULT_SYMBOL[i]}" /></label>
         </div>
       </div>`).join('') + `</div></div>`;
   }
