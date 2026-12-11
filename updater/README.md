@@ -1,9 +1,13 @@
 # BLE Tools (web app)
 
-Two tabs: firmware update (Web Bluetooth DFU) and config/messages (status,
-sensor, battery, main mode, IGate/Digi/Auto, backup/import, reboot).
+Two tabs: firmware update (Web Bluetooth DFU) and config/messages.
 
-The config tab supports two transports:
+The config tab exposes **all user-adjustable firmware settings** in grouped
+sections: station/APRS, paths, mode/digi/USB TNC, radio, tracker, four profiles,
+sensors/battery, display, BLE/remote and SOTA. The page reads the device config
+first and keeps Save disabled until that response arrives.
+
+Transports:
 - **Bluetooth LE** (Web Bluetooth, PIN 123456)
 - **USB Serial** (Web Serial, 115200 baud) as a backup when BLE is off or not visible
 

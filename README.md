@@ -8,6 +8,7 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 - Hardware: nRF52840, SX1262, L76K GNSS, 1.54" 200×200 e-paper, BME280
 - Default mode: **Digi + Tracker (mode 2)** — existing configs are migrated once on update
 - Bluetooth is **OFF by default** for boot safety; enable it in the device menu or over USB Serial
+- BLE Tools v3.0 exposes **all user-adjustable settings** over Bluetooth or USB Serial
 - License: **GPL-3.0**
 
 > This repository is the update channel used by
@@ -81,6 +82,21 @@ speaks the same JSON protocol as Bluetooth.
 
 The page also shows the live BLE state (`off`, advertising, connected, or the
 firmware error) in the status table.
+
+### Full settings editor
+
+Once connected, press **Read device** first. The Save button unlocks after a
+config response. The grouped editor covers:
+
+- station/APRS, paths, mode/digi/USB TNC
+- LoRa radio (frequency, SF, CR, BW, power, CAD)
+- tracker and SmartBeacon, plus all four profiles (SSID, timings, distance, icon)
+- sensors, telemetry, battery calibration and sleep thresholds
+- display rotation/timeout/popups/sleep message
+- Bluetooth, PIN and remote-control managers
+- SOTA activation plan
+
+`tocall` is fixed by firmware; `sotaRecent`/`sotaLast` are written by firmware.
 
 ### 3. USB Serial DFU
 

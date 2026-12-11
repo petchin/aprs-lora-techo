@@ -2,6 +2,152 @@ const CFG_SERVICE = 'f4e40001-7e5c-4b8a-9c1d-2a4f4c454b00';
 const CFG_RX = 'f4e40002-7e5c-4b8a-9c1d-2a4f4c454b00';
 const CFG_TX = 'f4e40003-7e5c-4b8a-9c1d-2a4f4c454b00';
 
+const BW_OPTIONS = [
+  { value: '62.5', label: '62.5 kHz' },
+  { value: '125', label: '125 kHz (ค่าเริ่มต้น)' },
+  { value: '250', label: '250 kHz' },
+  { value: '500', label: '500 kHz' },
+];
+
+const PROFILE_NAMES = ['สถานี / Digi (Fixed)', 'เดิน (Walking)', 'จักรยาน (Bike)', 'รถ (Car)'];
+const PROFILE_DEFAULT_SSID = [0, 7, 8, 5];
+const PROFILE_DEFAULT_SYMBOL = ['/#', '/[', '/b', '/>'];
+
+// ★ ครบทุกคีย์ที่ firmware ยอมรับผ่าน config protocol (ยกเว้น tocall ที่ถูกล็อก
+//   โดยเจตนา และ sotaRecent/sotaLast ที่เป็นค่าที่ firmware เขียนเอง)
+//   ถ้าเพิ่มคีย์ใหม่ใน config.cpp ให้เพิ่มในตารางนี้ด้วย
+const CFG_GROUPS = [
+  {
+    title: 'สถานี / APRS',
+    fields: [
+      { key: 'callsign', label: 'Callsign', type: 'text', maxlength: 15, placeholder: 'E23BMY-12', value: 'E23BMY-12', skipEmpty: true },
+      { key: 'status', label: 'Status', type: 'text', maxlength: 63, placeholder: 'APRS-TH', value: 'APRS-TH', wide: true },
+      { key: 'comment', label: 'Comment (beacon)', type: 'text', maxlength: 63, placeholder: 'APRS-TH T-Echo Plus 433.775', value: 'APRS-TH T-Echo Plus 433.775', wide: true },
+      { key: 'msgText', label: 'ข้อความด่วน (Quick message)', type: 'text', maxlength: 47, wide: true },
+      { key: 'msgRetries', label: 'Retries', type: 'int', min: 0, max: 5, step: 1, value: 3, help: 'จำนวนครั้งที่ส่งซ้ำเมื่อไม่มี ACK' },
+      { key: 'symbol', label: 'Symbol code', type: 'text', maxlength: 1, placeholder: '#', value: '#', skipEmpty: true, help: 'รหัสไอคอน APRS 1 ตัวอักษร' },
+      { key: 'overlay', label: 'Overlay / table', type: 'text', maxlength: 1, placeholder: '/', value: '/', skipEmpty: true, help: '/, \\, 0-9 หรือ A-Z' },
+      { key: 'beaconInterval', label: 'Beacon interval', type: 'int', min: 15, max: 240, step: 5, value: 30, help: 'นาที (ขั้นต่ำ 15)' },
+      { key: 'latitude', label: 'Latitude', type: 'float', min: -90, max: 90, step: 0.000001, value: 0, help: 'ละติจูดคงที่ (ถ้าไม่ใช้ GPS)' },
+      { key: 'longitude', label: 'Longitude', type: 'float', min: -180, max: 180, step: 0.000001, value: 0, help: 'ลองจิจูดคงที่' },
+      { key: 'posAmbiguity', label: 'Position ambiguity', type: 'int', min: 0, max: 4, step: 1, value: 0, help: '0 = แสดงเต็ม, 4 = ปิดหลักมากสุด' },
+      { key: 'compressedPos', type: 'check', label: 'ส่งพิกัดแบบ compressed APRS' },
+      { key: 'queriesEnabled', type: 'check', label: 'ตอบคำถาม ?APRS? / ?APRSP? / ?APRSD?' },
+    ],
+  },
+  {
+    title: 'เส้นทาง APRS (path)',
+    fields: [
+      { key: 'path', label: 'Path หลัก', type: 'text', maxlength: 31, value: 'WIDE1-1', wide: true, help: 'ใช้เป็นค่าสำรองเมื่อ path ของโหมดนั้นว่าง' },
+      { key: 'pathDigi', label: 'Path โหมด Digi', type: 'text', maxlength: 31, value: 'WIDE1-1', placeholder: 'WIDE1-1' },
+      { key: 'pathTracker', label: 'Path โหมด Tracker', type: 'text', maxlength: 31, value: 'WIDE1-1,WIDE2-1', placeholder: 'WIDE1-1,WIDE2-1' },
+      { key: 'pathBoth', label: 'Path โหมด Both', type: 'text', maxlength: 31, value: 'WIDE1-1,WIDE2-1', placeholder: 'WIDE1-1,WIDE2-1' },
+    ],
+  },
+  {
+    title: 'โหมด / Digipeater / USB TNC',
+    fields: [
+      { key: 'mode', label: 'โหมดหลัก', type: 'select', numeric: 'int', value: '2', options: [
+        { value: '2', label: 'Digi + Tracker (Both)' },
+        { value: '1', label: 'Tracker only' },
+        { value: '0', label: 'Digipeater only' },
+      ] },
+      { key: 'digiMode', label: 'Digipeater', type: 'select', numeric: 'int', value: '2', options: [
+        { value: '2', label: 'WIDE1-1 + WIDE2' },
+        { value: '1', label: 'WIDE1-1' },
+        { value: '0', label: 'Off' },
+      ] },
+      { key: 'digiAuto', type: 'check', label: 'Digi อัตโนมัติเมื่อไม่มี host/iGate' },
+      { key: 'blacklist', label: 'Blacklist', type: 'text', maxlength: 63, wide: true, help: 'callsign คั่นด้วยช่องว่าง รองรับ *' },
+      { key: 'txDisabled', type: 'check', label: 'Mute TX (หยุดส่งทั้งหมด แต่ยังรับได้)' },
+      { key: 'tncProtocol', label: 'USB TNC', type: 'select', numeric: 'int', value: '0', options: [
+        { value: '0', label: 'Off (JSON/CLI)' },
+        { value: '1', label: 'TNC2 text' },
+        { value: '2', label: 'KISS' },
+      ] },
+    ],
+  },
+  {
+    title: 'วิทยุ LoRa',
+    fields: [
+      { key: 'frequency', label: 'Frequency', type: 'int', min: 430000000, max: 928000000, step: 1000, value: 433775000, help: 'Hz — ค่าเริ่มต้น 433775000' },
+      { key: 'spreadingFactor', label: 'Spreading Factor', type: 'int', min: 5, max: 12, step: 1, value: 12 },
+      { key: 'codingRate4', label: 'Coding Rate', type: 'int', min: 5, max: 8, step: 1, value: 5, help: '5 = 4/5, 8 = 4/8' },
+      { key: 'signalBandwidth', label: 'Bandwidth', type: 'select', numeric: 'float', value: '125', options: BW_OPTIONS },
+      { key: 'power', label: 'TX Power', type: 'int', min: 2, max: 22, step: 1, value: 20, help: 'dBm' },
+      { key: 'cadActive', type: 'check', label: 'CAD (ฟังก่อนส่ง)', checked: true },
+    ],
+  },
+  {
+    title: 'Tracker / Smart Beacon',
+    fields: [
+      { key: 'trackerIntervalSecs', label: 'Tracker interval', type: 'int', min: 10, max: 3600, step: 10, value: 120, help: 'วินาที' },
+      { key: 'trackerMinDistanceM', label: 'Min distance', type: 'int', min: 0, max: 5000, step: 50, value: 150, help: 'เมตร (0 = ปิด)' },
+      { key: 'trackerMinSpacing', label: 'Min spacing', type: 'int', min: 10, max: 120, step: 5, value: 30, help: 'วินาที' },
+      { key: 'smartBeaconPreset', label: 'SmartBeacon', type: 'select', numeric: 'int', value: '3', options: [
+        { value: '0', label: 'No profile (fixed/digi)' },
+        { value: '1', label: 'Walking' },
+        { value: '2', label: 'Bike' },
+        { value: '3', label: 'Car' },
+      ] },
+      { key: 'sendAltitude', type: 'check', label: 'ส่งความสูง', checked: true },
+      { key: 'gpsEco', type: 'check', label: 'GPS saver (duty-cycle)' },
+      { key: 'trackerSleep', type: 'check', label: 'Sleep between beacons' },
+      { key: 'gpsInDigi', type: 'check', label: 'ใช้ GPS ในโหมด Digi' },
+      { key: 'heightCorrection', label: 'Height correction', type: 'int', min: -1000, max: 10000, step: 1, value: 0, help: 'เมตร' },
+    ],
+  },
+  {
+    title: 'โปรไฟล์การใช้งาน (SSID / SmartBeacon / ไอคอน)',
+    fields: [{ type: 'profiles' }],
+  },
+  {
+    title: 'เซนเซอร์ / Telemetry / แบตเตอรี่',
+    fields: [
+      { key: 'wxSensorActive', type: 'check', label: 'เปิด BME280 / ส่ง WX', checked: true },
+      { key: 'sendBatteryTelemetry', type: 'check', label: 'ส่ง telemetry แบตเตอรี่', checked: true },
+      { key: 'wxIntervalMin', label: 'WX interval', type: 'int', min: 0, max: 720, step: 15, value: 55, help: 'นาที (0 = ส่งมือเท่านั้น)' },
+      { key: 'telemetryIntervalMin', label: 'Telemetry interval', type: 'int', min: 0, max: 720, step: 15, value: 53, help: 'นาที (0 = ส่งมือเท่านั้น)' },
+      { key: 'temperatureCorrection', label: 'Probe correction', type: 'float', min: -5, max: 5, step: 0.1, value: 0, help: '°C' },
+      { key: 'chipTempOffset', label: 'Chip temp offset', type: 'float', min: -10, max: 10, step: 0.1, value: -3, help: '°C' },
+      { key: 'batteryCal', label: 'Battery calibration', type: 'float', min: 0.8, max: 1.2, step: 0.01, value: 1.0 },
+      { key: 'sleepCutMv', label: 'Sleep cutoff', type: 'int', min: 2500, max: 4200, step: 50, value: 3200, help: 'mV' },
+      { key: 'sleepWakeMv', label: 'Sleep wake', type: 'int', min: 2600, max: 4500, step: 50, value: 3400, help: 'mV (ต้องมากกว่า cutoff)' },
+    ],
+  },
+  {
+    title: 'หน้าจอ / UI',
+    fields: [
+      { key: 'epdRotation', label: 'EPD rotation', type: 'select', numeric: 'int', value: '1', options: [
+        { value: '1', label: '1 - ตั้งตรง (ค่าเริ่มต้น)' },
+        { value: '2', label: '2 - หมุน 90°' },
+        { value: '3', label: '3 - กลับหัว 180°' },
+        { value: '0', label: '0 - หมุน 270°' },
+      ] },
+      { key: 'screenTimeoutSecs', label: 'Screen off', type: 'int', min: 0, max: 3600, step: 15, value: 0, help: 'วินาที (0 = ไม่ปิด)' },
+      { key: 'sceneAutoAdvance', type: 'check', label: 'Carousel เปลี่ยนหน้าอัตโนมัติ', checked: true },
+      { key: 'showRssi', type: 'check', label: 'แสดง RSSI บนหน้าจอ Home', checked: true },
+      { key: 'popups', type: 'check', label: 'แสดง popup เหตุการณ์', checked: true },
+      { key: 'sleepMsg', label: 'ข้อความตอน sleep', type: 'text', maxlength: 63, wide: true, placeholder: 'เช่น เบอร์โทรหรือข้อความสั้น ๆ' },
+    ],
+  },
+  {
+    title: 'Bluetooth และ Remote',
+    fields: [
+      { key: 'bleEnabled', type: 'check', label: 'เปิด Bluetooth (BLE Config/KISS)' },
+      { key: 'blePin', label: 'BLE PIN', type: 'text', maxlength: 6, value: '123456', skipEmpty: true, help: 'ตัวเลข 6 หลัก' },
+      { key: 'remoteEnabled', type: 'check', label: 'รับคำสั่งระยะไกลผ่าน APRS message' },
+      { key: 'managers', label: 'Managers (ACL)', type: 'text', maxlength: 63, wide: true, placeholder: 'E23BMY E29ABC-7', help: 'callsign ที่อนุญาต คั่นด้วยช่องว่าง' },
+    ],
+  },
+  {
+    title: 'SOTA',
+    fields: [
+      { key: 'sotaPlan', label: 'Plan activation', type: 'text', maxlength: 39, wide: true, placeholder: 'F/PE-103,EA2,145500,SSB', help: ' summit,prefix,freq,mode' },
+    ],
+  },
+];
+
 export function initConfig() {
   const $ = (id) => document.getElementById(id);
   const connEl = $('cfgConn');
@@ -15,8 +161,68 @@ export function initConfig() {
   let serialPort = null;
   let serialReader = null;
   let rxBuffer = '';
+  let connected = false;
+  let configLoaded = false;
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
+
+  const fieldId = (key) => 'cfgf_' + key.replace(/[^A-Za-z0-9_]/g, '_');
+
+  function renderField(f) {
+    const id = fieldId(f.key);
+    const hint = f.help ? `<span class="hint">${f.help}</span>` : '';
+    const wide = f.wide ? ' wide' : '';
+    if (f.type === 'check') {
+      const checked = f.checked ? ' checked' : '';
+      return `<label class="check${wide}"><input type="checkbox" id="${id}" data-cfg-key="${f.key}"${checked} /> ${f.label} ${hint}</label>`;
+    }
+    if (f.type === 'select') {
+      const opts = f.options.map((o) => {
+        const sel = String(o.value) === String(f.value ?? '') ? ' selected' : '';
+        return `<option value="${o.value}"${sel}>${o.label}</option>`;
+      }).join('');
+      const num = f.numeric ? ` data-cfg-type="${f.numeric}"` : '';
+      return `<label class="${wide}">${f.label} ${hint}<select id="${id}" data-cfg-key="${f.key}"${num}>${opts}</select></label>`;
+    }
+    const type = f.type === 'int' || f.type === 'float' ? 'number' : 'text';
+    const attrs = [
+      `type="${type}"`,
+      `id="${id}"`,
+      `data-cfg-key="${f.key}"`,
+      f.type === 'int' || f.type === 'float' ? `data-cfg-type="${f.type}"` : '',
+      f.min !== undefined ? `min="${f.min}"` : '',
+      f.max !== undefined ? `max="${f.max}"` : '',
+      f.step !== undefined ? `step="${f.step}"` : '',
+      f.maxlength !== undefined ? `maxlength="${f.maxlength}"` : '',
+      f.placeholder !== undefined ? `placeholder="${f.placeholder}"` : '',
+      f.skipEmpty ? 'data-skip-empty="1"' : '',
+      f.value !== undefined ? `value="${f.value}"` : '',
+    ].filter(Boolean).join(' ');
+    return `<label class="${wide}">${f.label} ${hint}<input ${attrs} /></label>`;
+  }
+
+  function renderProfiles() {
+    return `<div class="wide"><div class="cfgprofiles">` + [0, 1, 2, 3].map((i) => `
+      <div class="cfgprofile">
+        <h4>โปรไฟล์ ${i} — ${PROFILE_NAMES[i]}</h4>
+        <div class="cfggrid">
+          <label>SSID <span class="hint">0–15</span><input type="number" min="0" max="15" step="1" data-profile="${i}" data-pkey="ssid" value="${PROFILE_DEFAULT_SSID[i]}" /></label>
+          <label>Slow (s) <input type="number" min="0" max="3600" step="1" data-profile="${i}" data-pkey="slowSec" value="0" /></label>
+          <label>Fast (s) <input type="number" min="0" max="3600" step="1" data-profile="${i}" data-pkey="fastSec" value="0" /></label>
+          <label>Dist (m) <input type="number" min="0" max="5000" step="10" data-profile="${i}" data-pkey="distM" value="0" /></label>
+          <label>ไอคอน APRS <span class="hint">เช่น /# /[ /b /&gt;</span><input type="text" maxlength="2" data-profile="${i}" data-pkey="symbol" value="${PROFILE_DEFAULT_SYMBOL[i]}" /></label>
+        </div>
+      </div>`).join('') + `</div></div>`;
+  }
+
+  function renderConfigFields() {
+    const host = $('cfgFields');
+    if (!host) return;
+    host.innerHTML = CFG_GROUPS.map((group) => {
+      const fields = group.fields.map((f) => (f.type === 'profiles' ? renderProfiles() : renderField(f))).join('');
+      return `<section class="cfgsec"><h3>${group.title}</h3><div class="cfggrid">${fields}</div></section>`;
+    }).join('');
+  }
 
   function log(msg) {
     const t = new Date().toLocaleTimeString();
@@ -30,9 +236,13 @@ export function initConfig() {
   }
 
   function setEnabled(on) {
+    connected = on;
+    if (!on) configLoaded = false;
     for (const id of ['cfgRead', 'cfgSave', 'cfgStatusBtn', 'cfgBeacon', 'cfgSendMsg', 'cfgDisconnect']) {
       const el = $(id);
-      if (el) el.disabled = !on;
+      if (!el) continue;
+      if (id === 'cfgSave') el.disabled = !(on && configLoaded);
+      else el.disabled = !on;
     }
   }
 
@@ -73,22 +283,23 @@ export function initConfig() {
 
   function applyConfig(cfg) {
     if (!cfg) return;
-    if (cfg.status !== undefined) $('cfgStatus').value = cfg.status;
-    if (cfg.comment !== undefined) $('cfgComment').value = cfg.comment;
-    if (cfg.msgText !== undefined) $('cfgMsgText').value = cfg.msgText;
-    if (cfg.callsign !== undefined) $('cfgCallsign').value = cfg.callsign;
-    if (cfg.bleEnabled !== undefined) $('cfgBle').checked = !!cfg.bleEnabled;
-    if (cfg.showRssi !== undefined) $('cfgShowRssi').checked = !!cfg.showRssi;
-    if (cfg.wxSensorActive !== undefined) $('cfgWxSensor').checked = !!cfg.wxSensorActive;
-    if (cfg.sendBatteryTelemetry !== undefined) $('cfgBattTelemetry').checked = !!cfg.sendBatteryTelemetry;
-    if (cfg.remoteEnabled !== undefined) $('cfgRemote').checked = !!cfg.remoteEnabled;
-    if (cfg.managers !== undefined) $('cfgManagers').value = cfg.managers;
-    if (cfg.wxIntervalMin !== undefined) $('cfgWxInterval').value = cfg.wxIntervalMin;
-    if (cfg.telemetryIntervalMin !== undefined) $('cfgTelemetryInterval').value = cfg.telemetryIntervalMin;
-    if (cfg.tncProtocol !== undefined) $('cfgIgate').checked = (cfg.tncProtocol === 2);
-    if (cfg.mode !== undefined) $('cfgMode').value = String(cfg.mode);
-    if (cfg.digiMode !== undefined) $('cfgDigi').checked = (cfg.digiMode > 0);
-    if (cfg.digiAuto !== undefined) $('cfgDigiAuto').checked = !!cfg.digiAuto;
+    document.querySelectorAll('[data-cfg-key]').forEach((el) => {
+      const key = el.dataset.cfgKey;
+      if (cfg[key] === undefined) return;
+      if (el.type === 'checkbox') el.checked = !!cfg[key];
+      else el.value = cfg[key] ?? '';
+    });
+    const profiles = Array.isArray(cfg.profiles) ? cfg.profiles : [];
+    for (let i = 0; i < 4; i++) {
+      const p = profiles[i] || {};
+      for (const k of ['ssid', 'slowSec', 'fastSec', 'distM', 'symbol']) {
+        const el = document.querySelector(`[data-profile="${i}"][data-pkey="${k}"]`);
+        if (el && p[k] !== undefined) el.value = p[k] ?? '';
+      }
+    }
+    configLoaded = true;
+    const save = $('cfgSave');
+    if (save) save.disabled = !connected;
   }
 
   function batteryLabel(pct) {
@@ -182,7 +393,7 @@ export function initConfig() {
       setEnabled(true);
       setConn('เชื่อมต่อแล้ว: ' + (device.name || device.id), 'ok');
       await send({ cmd: 'get' });
-      await sleep(300);
+      await sleep(400);
       await send({ cmd: 'status' });
     } catch (e) {
       const m = e && e.message ? e.message : String(e);
@@ -257,7 +468,7 @@ export function initConfig() {
       setConn('เชื่อมต่อ USB แล้ว (115200)', 'ok');
       log('USB Serial @115200');
       await send({ cmd: 'get' });
-      await sleep(300);
+      await sleep(400);
       await send({ cmd: 'status' });
     } catch (e) {
       const m = e && e.message ? e.message : String(e);
@@ -269,27 +480,49 @@ export function initConfig() {
   }
 
   function collectConfig() {
-    const cfg = {
-      status: $('cfgStatus').value,
-      comment: $('cfgComment').value,
-      msgText: $('cfgMsgText').value,
-      showRssi: $('cfgShowRssi').checked,
-      wxSensorActive: $('cfgWxSensor').checked,
-      sendBatteryTelemetry: $('cfgBattTelemetry').checked,
-      remoteEnabled: $('cfgRemote').checked,
-      managers: $('cfgManagers').value.trim(),
-      tncProtocol: $('cfgIgate').checked ? 2 : 0,
-      bleEnabled: $('cfgBle').checked,
-      mode: parseInt($('cfgMode').value, 10),
-      digiMode: $('cfgDigi').checked ? 2 : 0,
-      digiAuto: $('cfgDigiAuto').checked,
-    };
-    const cs = $('cfgCallsign').value.trim();
-    if (cs) cfg.callsign = cs;
-    const wxInt = parseInt($('cfgWxInterval').value, 10);
-    if (!isNaN(wxInt)) cfg.wxIntervalMin = wxInt;
-    const telInt = parseInt($('cfgTelemetryInterval').value, 10);
-    if (!isNaN(telInt)) cfg.telemetryIntervalMin = telInt;
+    const cfg = {};
+    document.querySelectorAll('[data-cfg-key]').forEach((el) => {
+      const key = el.dataset.cfgKey;
+      if (el.type === 'checkbox') {
+        cfg[key] = el.checked;
+        return;
+      }
+      const type = el.dataset.cfgType;
+      if (type === 'int') {
+        if (el.value.trim() === '') return;
+        const v = parseInt(el.value, 10);
+        if (!Number.isNaN(v)) cfg[key] = v;
+        return;
+      }
+      if (type === 'float') {
+        if (el.value.trim() === '') return;
+        const v = parseFloat(el.value);
+        if (!Number.isNaN(v)) cfg[key] = v;
+        return;
+      }
+      const v = el.value;
+      if (el.dataset.skipEmpty === '1' && v.trim() === '') return;
+      cfg[key] = v;
+    });
+
+    cfg.profiles = [0, 1, 2, 3].map((i) => {
+      const p = {};
+      for (const k of ['ssid', 'slowSec', 'fastSec', 'distM']) {
+        const el = document.querySelector(`[data-profile="${i}"][data-pkey="${k}"]`);
+        const v = el ? parseInt(el.value, 10) : NaN;
+        if (!Number.isNaN(v)) p[k] = v;
+      }
+      const sym = document.querySelector(`[data-profile="${i}"][data-pkey="symbol"]`);
+      if (sym) p.symbol = sym.value.trim();
+      return p;
+    });
+
+    if (cfg.blePin && !/^\d{6}$/.test(cfg.blePin)) {
+      throw new Error('BLE PIN ต้องเป็นตัวเลข 6 หลัก');
+    }
+    if (cfg.sleepCutMv !== undefined && cfg.sleepWakeMv !== undefined && cfg.sleepWakeMv <= cfg.sleepCutMv) {
+      throw new Error('Sleep wake ต้องมากกว่า Sleep cutoff');
+    }
     return cfg;
   }
 
@@ -303,8 +536,11 @@ export function initConfig() {
   }
 
   async function readAll() {
+    configLoaded = false;
+    const save = $('cfgSave');
+    if (save) save.disabled = true;
     await send({ cmd: 'get' });
-    await sleep(300);
+    await sleep(400);
     await send({ cmd: 'status' });
   }
 
@@ -348,6 +584,8 @@ export function initConfig() {
       setConn('ส่ง beacon ไม่สำเร็จ: ' + e.message, 'err');
     }
   }
+
+  renderConfigFields();
 
   $('cfgConnect').addEventListener('click', connect);
   $('cfgConnectUsb').addEventListener('click', connectUsb);

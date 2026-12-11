@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-Hf5J37NA.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DniIEpc1.css">
+  <script type="module" crossorigin src="./assets/index-Ciu5IVfQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-XC-166DG.css">
 </head>
 <body>
   <header>
@@ -29,7 +29,7 @@
         พร้อม RSSI, BME280 และสถานะแบตเตอรี่
       </p>
       <div id="version" class="version">กำลังตรวจเวอร์ชัน firmware…</div>
-      <div class="version-note">BLE Tools v2.0 · คู่มือ v1.12 · Full b120 / Minimal 0.1.1 · Bluetooth + USB Serial</div>
+      <div class="version-note">BLE Tools v3.0 · คู่มือ v1.12 · Full b120 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
     </section>
 
     <div class="tabs" role="tablist">
@@ -134,32 +134,19 @@
     </section>
 
     <section id="panel-config" class="panel hidden" role="tabpanel">
-      <div class="grid">
-        <div class="card">
-          <h2>ตั้งค่าสถานี</h2>
-          <label>Status <span class="hint">สูงสุด ~63 ตัวอักษร ASCII</span>
-            <input id="cfgStatus" maxlength="63" placeholder="เช่น APRS LoRa Thailand / E23BMY" />
-          </label>
-          <label>Comment (beacon) <span class="hint">สูงสุด ~63 ตัวอักษร ASCII</span>
-            <input id="cfgComment" maxlength="63" placeholder="เช่น LoRa APRS T-Echo Plus 433.775" />
-          </label>
-          <label>ข้อความด่วน (Quick message) <span class="hint">สูงสุด ~47 ตัวอักษร</span>
-            <input id="cfgMsgText" maxlength="47" placeholder="ข้อความสั้น ๆ สำหรับเมนู" />
-          </label>
-          <label>Callsign
-            <input id="cfgCallsign" maxlength="15" placeholder="E23BMY-12" />
-          </label>
-          <label class="check"><input type="checkbox" id="cfgBle" /> เปิด Bluetooth (BLE Config/KISS) — ใช้กู้กรณีมองไม่เห็นในหน้าเว็บ</label>
-          <label class="check"><input type="checkbox" id="cfgShowRssi" /> แสดง RSSI บนหน้าจอ Home</label>
-          <label class="check"><input type="checkbox" id="cfgWxSensor" /> เปิด BME280 / ส่งข้อมูลอากาศ (WX)</label>
-          <label class="check"><input type="checkbox" id="cfgBattTelemetry" /> ส่ง telemetry แบตเตอรี่ขึ้น APRS</label>
-          <div class="two">
-            <label>WX ทุก (นาที) <input id="cfgWxInterval" type="number" min="0" max="720" step="15" /></label>
-            <label>Telemetry ทุก (นาที) <input id="cfgTelemetryInterval" type="number" min="0" max="720" step="15" /></label>
-          </div>
-          <button id="cfgSave">บันทึกการตั้งค่า</button>
+      <section class="card">
+        <h2>เชื่อมต่ออุปกรณ์</h2>
+        <div class="actions">
+          <button id="cfgConnect">เชื่อมต่อ Bluetooth</button>
+          <button id="cfgConnectUsb" class="alt">เชื่อมต่อ USB (สำรอง)</button>
+          <button id="cfgDisconnect" class="alt" disabled>ตัดการเชื่อมต่อ</button>
         </div>
+        <div id="cfgConn" class="conn">ยังไม่ได้เชื่อมต่อ</div>
+        <p class="hint">Bluetooth: เปิดในเมนู Full — <code>Bluetooth → Bluetooth = เปิด</code>; PIN เริ่มต้น <code>123456</code> — ชื่อเครื่องจะขึ้นในหน้าเลือกอุปกรณ์</p>
+        <p class="hint">USB สำรอง: เสียบสายข้อมูล USB-A → USB-C แล้วกด “เชื่อมต่อ USB” (Chrome/Edge บนคอมพิวเตอร์) ใช้ Web Serial 115200 baud — ถ้าเปิด Bluetooth ไม่ขึ้น ให้ใช้ช่องทางนี้เปิด BLE ในแท็บตั้งค่า</p>
+      </section>
 
+      <div class="grid">
         <div class="card">
           <h2>สถานะเครื่อง</h2>
           <table class="stats">
@@ -182,45 +169,24 @@
           <button id="cfgStatusBtn" class="alt" disabled>อ่านสถานะ</button>
           <button id="cfgBeacon" class="alt" disabled>ส่ง Beacon</button>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>เชื่อมต่ออุปกรณ์</h2>
-        <div class="actions">
-          <button id="cfgConnect">เชื่อมต่อ Bluetooth</button>
-          <button id="cfgConnectUsb" class="alt">เชื่อมต่อ USB (สำรอง)</button>
-          <button id="cfgRead" class="alt" disabled>อ่านค่าจากเครื่อง</button>
-          <button id="cfgDisconnect" class="alt" disabled>ตัดการเชื่อมต่อ</button>
+        <div class="card">
+          <h2>อ่าน / เขียนค่า</h2>
+          <p class="hint">เชื่อมต่อแล้วกด “อ่านค่าจากเครื่อง” เพื่อดึงค่าปัจจุบันทั้งหมดก่อนแก้ไข — ปุ่มบันทึกจะเปิดเมื่ออ่านค่าแล้ว</p>
+          <div class="actions">
+            <button id="cfgRead" class="alt" disabled>อ่านค่าจากเครื่อง</button>
+          </div>
+          <p class="hint">การบันทึกจะส่งเฉพาะค่าที่อ่านได้จากหน้านี้และตรวจสอบฝั่ง firmware อีกครั้ง หากค่าไม่ถูกต้องจะแสดง error ในช่องเชื่อมต่อ</p>
         </div>
-        <div id="cfgConn" class="conn">ยังไม่ได้เชื่อมต่อ</div>
-        <p class="hint">Bluetooth: เปิดในเมนู Full — <code>Bluetooth → Bluetooth = เปิด</code>; PIN เริ่มต้น <code>123456</code> — ชื่อเครื่องจะขึ้นในหน้าเลือกอุปกรณ์</p>
-        <p class="hint">USB สำรอง: เสียบสายข้อมูล USB-A → USB-C แล้วกด “เชื่อมต่อ USB” (Chrome/Edge บนคอมพิวเตอร์) ใช้ Web Serial 115200 baud — ถ้าเปิด Bluetooth ไม่ขึ้น ให้ใช้ช่องทางนี้เปิด BLE ในแท็บตั้งค่า</p>
       </div>
 
       <section class="card">
-        <h2>โหมดการทำงาน / IGate / Digipeater</h2>
-        <label>โหมดหลักของเครื่อง
-          <select id="cfgMode">
-            <option value="2" selected>Digi + Tracker (ค่าเริ่มต้น — ใช้ได้ทั้งสอง)</option>
-            <option value="1">Tracker only (ส่งพิกัดอย่างเดียว)</option>
-            <option value="0">Digipeater only (ทวนสัญญาณอย่างเดียว)</option>
-          </select>
-        </label>
-        <label class="check"><input type="checkbox" id="cfgIgate" /> เปิด IGate ผ่าน host (USB/BLE KISS)</label>
-        <label class="check"><input type="checkbox" id="cfgDigi" /> เปิด Digipeater (WIDE1-1 + WIDE2)</label>
-        <label class="check"><input type="checkbox" id="cfgDigiAuto" /> Digi อัตโนมัติเมื่อไม่มี host/iGate</label>
-        <p class="hint">
-          ถ้าต้องการทั้ง Digi และ Tracker ให้เลือก <b>Digi + Tracker</b> และเปิด <b>Digipeater</b> —
-          ค่าเริ่มต้นของ firmware b120 ขึ้นไปคือเปิดทั้งคู่ให้แล้ว
-        </p>
-        <p class="hint">
-          T-Echo ไม่มี WiFi: IGate ต้องต่อ host ที่มีเน็ต (Raspberry Pi/PC/มือถือ) ผ่าน USB/BLE KISS
-          แล้วให้ host รัน aprx/APRS-IS — อุปกรณ์ทำหน้าที่เป็น LoRa TNC
-        </p>
-        <p class="hint">
-          Auto ใช้ “มี host ต่ออยู่” เป็นตัวแทนของ iGate; ถ้า host ต่อแต่เน็ตขาด อุปกรณ์ตรวจไม่ได้
-          ให้เลือก Digi เปิดตลอดหากต้องการ guaranteed
-        </p>
+        <h2>ตั้งค่าทั้งหมด</h2>
+        <p class="hint">ค่าที่ปรับได้จากเมนูเครื่องและ config protocol — แบ่งกลุ่มตามการใช้งาน; ค่าที่ไม่รู้จักให้คงค่าเดิมไว้</p>
+        <div id="cfgFields"></div>
+        <div class="actions">
+          <button id="cfgSave" disabled>บันทึกการตั้งค่า</button>
+        </div>
       </section>
 
       <section class="card">
@@ -235,11 +201,7 @@
 
       <section class="card">
         <h2>Remote control และ Backup</h2>
-        <label class="check"><input type="checkbox" id="cfgRemote" /> เปิดรับคำสั่งระยะไกลผ่าน APRS message</label>
-        <label>Managers (callsign ที่อนุญาต คั่นด้วยช่องว่าง)
-          <input id="cfgManagers" placeholder="E23BMY E29ABC-7" />
-        </label>
-        <p class="hint">ถ้าเปิด: ส่ง APRS message ไปที่ E23BMY-12 เนื้อหา <code>reboot confirm</code> จาก callsign ในรายการ เพื่อรีสตาร์ท</p>
+        <p class="hint">Remote control / Managers อยู่ในหัวข้อ “Bluetooth และ Remote” ด้านบน</p>
         <div class="actions">
           <button id="cfgExport" class="alt">ดาวน์โหลด config (สำรองก่อน update)</button>
           <label class="filebtn">โหลด config<input type="file" id="cfgImport" accept="application/json" /></label>
@@ -255,7 +217,7 @@
       <section class="card">
         <h2>ก่อนเชื่อมต่อ</h2>
         <ul>
-          <li>เปิด Bluetooth ใน Full firmware: เมนู <code>Bluetooth → Bluetooth</code> = เปิด</li>
+          <li>Bluetooth ถูกปิดไว้โดยค่าเริ่มต้นใน Full b120 — เปิดที่เมนู <code>Bluetooth → Bluetooth</code> หรือใช้ USB สำรองแล้วติ๊ก “เปิด Bluetooth”</li>
           <li>PIN ค่าเริ่มต้น <code>123456</code>; ถ้าอ่าน/เขียนไม่ได้ ให้ Pair ใน Bluetooth ของระบบก่อน</li>
           <li>ใช้ Chrome/Edge (Android/คอมพิวเตอร์); <b>iOS Safari ใช้ไม่ได้</b></li>
           <li>Status/Comment เป็น ASCII (อักษรไทยจะถูกแทนที่ด้วย <code>.</code>)</li>

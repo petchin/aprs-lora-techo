@@ -111,3 +111,16 @@ label.check input{width:auto;accent-color:var(--cyan)}
 .hidden{display:none !important}
 
 .version-note{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Full config form (BLE Tools v3) */
+.cfgsec{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.cfgsec:first-child{border-top:0;padding-top:0;margin-top:0}
+.cfgsec h3{margin:0 0 8px;font-size:15px;color:var(--cyan)}
+.cfggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px}
+.cfggrid .wide{grid-column:1/-1}
+.cfggrid label{margin:6px 0 4px}
+.cfgprofiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:8px}
+.cfgprofile{background:#0b1118;border:1px solid var(--line);border-radius:12px;padding:12px}
+.cfgprofile h4{margin:0 0 6px;font-size:13.5px;color:var(--gold)}
+.cfgprofile .cfggrid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media(max-width:700px){.cfggrid{grid-template-columns:1fr}}
