@@ -15,8 +15,6 @@ timeout plus received byte/line counters so the transport can be diagnosed.
 The log has a "Copy log" button. A live BLE state row reports off / advertising
 / connected / firmware error.
 
-If the log shows no JSON after "Read device", check the application USB port
-(not the bootloader), use a data cable, close other serial apps, or pair BLE
-with PIN 123456. If JSON is present but fields stay empty, hard-refresh.
+Deploy `dist/` to `https://aprs-lora.pizones.com/tools/`.
 
 Uses web-bluetooth-dfu (MIT), JSZip and crc-32.

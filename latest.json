@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b120",
+  "version": "1.0.0-b121",
   "released": "2026-12-11",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "S140 v6 primary, mode 2 default (Digi+Tracker), WX screen, BLE Tools v3.0: all config fields + USB Serial fallback",
+  "notes": "BLE advertising icon + GPS satellite icon in header; mode 2 default; WX screen; BLE Tools v3.0",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b120",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120-s140v6.uf2",
-    "sha256": "4b04d0fbd92463ed671b9940f9a0e3d2a374cd1f9a6741e481f079b31cf80ec0"
+    "version": "1.0alpha-b121",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b121-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b121-s140v6.uf2",
+    "sha256": "0886036ae276a2f906f432b6e11c231cb3a00c09bdf9bb1a982e9257a36bd9e6"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b120",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120.uf2",
-    "sha256": "a4fe9f3e13d99d9ec6e22cfc15ece173fa7435098a25a094efac457a1918222d"
+    "version": "1.0alpha-b121",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b121-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b121.uf2",
+    "sha256": "2476c993ec2609c3ace4bebf068c389a6ba7e4de4b6818d74e5bf9da45f31924"
   },
   "min": {
     "label": "Minimal (0.1.1)",
