@@ -18,8 +18,8 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 
 | Firmware | UF2 (USB drag & drop) | DFU ZIP (Serial / BLE OTA) |
 |---|---|---|
-| Full (F4LEK/EA2OY base) | [Full-b118.uf2](firmware/APRS-TH-TEcho-Plus-Full-b118.uf2) | [Full-b118-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b118-dfu.zip) |
-| Full **S140 v6** (older bootloader) | [Full-b118-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b118-s140v6.uf2) | [Full-b118-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b118-s140v6-dfu.zip) |
+| Full **S140 v6** (primary) | [Full-b119-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6.uf2) | [Full-b119-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6-dfu.zip) |
+| Full **S140 v7** (optional) | [Full-b119.uf2](firmware/APRS-TH-TEcho-Plus-Full-b119.uf2) | [Full-b119-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b119-dfu.zip) |
 | Minimal (ESP32APRS_LoRa port) | [Min-0.1.1.uf2](firmware/APRS-TH-TEcho-Plus-Min-0.1.1.uf2) | [Min-0.1.1-dfu.zip](firmware/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip) |
 
 SHA256:

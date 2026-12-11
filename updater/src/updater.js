@@ -58,7 +58,7 @@ export function initUpdater() {
 
   function renderDevices() {
     devicesEl.innerHTML = '';
-    for (const key of ['full', 'min']) {
+    for (const key of ['full', 'full_v7', 'min']) {
       const d = manifest[key];
       if (!d) continue;
       const card = document.createElement('div');

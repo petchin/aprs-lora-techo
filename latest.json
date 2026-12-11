@@ -1,18 +1,25 @@
 {
   "schema": 1,
-  "version": "1.0.0-b118",
-  "released": "2026-11-20",
+  "version": "1.0.0-b119",
+  "released": "2026-12-11",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "BLE Tools (update+config), IGate host / Digi / Auto, RSSI, BME280, battery",
+  "notes": "S140 v6 primary, WX scene (BME280 temp/hum/press), RSSI, BLE Tools",
   "full": {
-    "label": "Full (F4LEK/EA2OY base)",
-    "version": "1.0alpha-b118",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b118-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b118.uf2",
-    "sha256": "760dbb5723029e2d362a4e9df0b49ca354d4bf2d344d7ad7efac8fe72043b95c"
+    "label": "Full (S140 v6, primary)",
+    "version": "1.0alpha-b119",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6.uf2",
+    "sha256": "c9b6a720a5b300e2b61ed78c951f4f4c44843cf51405be038a0e49f09f7a26a5"
+  },
+  "full_v7": {
+    "label": "Full (S140 v7, optional)",
+    "version": "1.0alpha-b119",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119.uf2",
+    "sha256": "4aa19d7e00e607c8eb094615609ac56c99a37eae8fc7cfed37fe190c91dbd0c5"
   },
   "min": {
-    "label": "Minimal (ESP32APRS_LoRa port)",
+    "label": "Minimal (0.1.1)",
     "version": "0.1.1",
     "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip",
     "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Min-0.1.1.uf2",
