@@ -1,10 +1,7 @@
 # BLE Tools (web app)
 
-Two tabs: firmware update and config/messages.
-
-Config saving sends only changed fields and splits them into <850-byte JSON
-chunks so the BLE 1024-byte line limit cannot truncate the command. The page
-waits for the device reply and checks `ok` and `persisted`.
+v3.2: config saves send only changed fields, split into <850-byte JSON chunks
+below the firmware BLE 1024-byte line limit, and wait for `ok`/`persisted`.
 
 Update tab: BLE DFU, USB UF2 drive write, USB serial enter-UF2 helper.
 
