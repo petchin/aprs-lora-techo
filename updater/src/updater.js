@@ -167,7 +167,12 @@ export function initUpdater() {
       setBackup('สำรอง config สำเร็จ — เก็บไฟล์ไว้ก่อนอัปเดต', 'ok');
       log('backup config: ' + a.download);
     } catch (e) {
-      setBackup('สำรองไม่สำเร็จ: ' + (e && e.message ? e.message : e), 'err');
+      const m = e && e.message ? e.message : String(e);
+      if (m.includes('GATT Server is disconnected') || m.includes('Cannot retrieve services')) {
+        setBackup('GATT หลุดก่อนอ่านค่า — ให้ Pair T-Echo ใน Bluetooth ของระบบก่อน (PIN 123456), ปิดแอป BLE อื่น แล้ว refresh หน้านี้', 'err');
+      } else {
+        setBackup('สำรองไม่สำเร็จ: ' + m, 'err');
+      }
       log('backup error: ' + (e && e.stack ? e.stack : e));
     }
   }

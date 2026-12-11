@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-Dt0ABipe.js"></script>
+  <script type="module" crossorigin src="./assets/index-3YSlPyhs.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Ba3rmgBW.css">
 </head>
 <body>
@@ -55,6 +55,8 @@
           <button id="backupCfg" class="alt">ดาวน์โหลด config เดิม</button>
           <div id="backupStatus" class="status"></div>
           <p class="hint">บอร์ดต้องอยู่ในโหมดแอป (ไม่ใช่ OTA) และเปิด Bluetooth ไว้</p>
+          <p class="hint">ถ้าขึ้น GATT disconnected: Pair <code>T-Echo E23BMY-12</code> ใน Bluetooth ของระบบก่อน (PIN 123456),
+          ปิดแอป BLE อื่น, แล้ว refresh หน้านี้</p>
         </div>
 
         <div class="card">
@@ -155,6 +157,7 @@
         <div class="actions">
           <button id="cfgConnect">เชื่อมต่อ T-Echo</button>
           <button id="cfgRead" class="alt" disabled>อ่านค่าจากเครื่อง</button>
+          <button id="cfgDisconnect" class="alt" disabled>ตัดการเชื่อมต่อ</button>
         </div>
         <div id="cfgConn" class="conn">ยังไม่ได้เชื่อมต่อ</div>
         <p class="hint">เปิด Bluetooth ในเมนู Full ครั้งแรก: <code>Bluetooth → Bluetooth = เปิด</code>; PIN เริ่มต้น <code>123456</code></p>

@@ -8,6 +8,7 @@ export function initConfig() {
   const logEl = $('cfgLog');
   if (!connEl) return;
 
+  let device = null;
   let rxChar = null;
   let txChar = null;
   let rxBuffer = '';
@@ -26,7 +27,7 @@ export function initConfig() {
   }
 
   function setEnabled(on) {
-    for (const id of ['cfgRead', 'cfgSave', 'cfgStatusBtn', 'cfgBeacon', 'cfgSendMsg']) {
+    for (const id of ['cfgRead', 'cfgSave', 'cfgStatusBtn', 'cfgBeacon', 'cfgSendMsg', 'cfgDisconnect']) {
       const el = $(id);
       if (el) el.disabled = !on;
     }
@@ -126,7 +127,7 @@ export function initConfig() {
     try {
       setEnabled(false);
       setConn('กำลังเลือกอุปกรณ์…');
-      const device = await navigator.bluetooth.requestDevice({
+      device = await navigator.bluetooth.requestDevice({
         filters: [{ namePrefix: 'T-Echo' }],
         optionalServices: [CFG_SERVICE],
       });
@@ -149,7 +150,8 @@ export function initConfig() {
       await sleep(300);
       await send({ cmd: 'status' });
     } catch (e) {
-      setConn('เชื่อมต่อไม่สำเร็จ: ' + (e && e.message ? e.message : e), 'err');
+      const m = e && e.message ? e.message : String(e);
+      setConn(m.includes('GATT Server is disconnected') ? 'GATT หลุด — Pair อุปกรณ์ใน Bluetooth ของระบบก่อน (PIN 123456) แล้ว refresh' : 'เชื่อมต่อไม่สำเร็จ: ' + m, 'err');
       log('error: ' + (e && e.stack ? e.stack : e));
       setEnabled(false);
     }
@@ -237,6 +239,12 @@ export function initConfig() {
   }
 
   $('cfgConnect').addEventListener('click', connect);
+  $('cfgDisconnect').addEventListener('click', () => {
+    if (device && device.gatt.connected) device.gatt.disconnect();
+    setConn('ตัดการเชื่อมต่อแล้ว');
+    setEnabled(false);
+    rxChar = txChar = null;
+  });
   $('cfgRead').addEventListener('click', readAll);
   $('cfgSave').addEventListener('click', saveConfig);
   $('cfgSendMsg').addEventListener('click', sendMessage);
