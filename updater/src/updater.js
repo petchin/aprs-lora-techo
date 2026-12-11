@@ -182,6 +182,42 @@ export function initUpdater() {
   }
 
 
+
+  async function enterBleOta() {
+    if (!navigator.bluetooth) {
+      setStatus('เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth — ใช้ Chrome/Edge', 'err');
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    let device = null;
+    try {
+      setStatus('เลือก T-Echo (โหมดแอป) ในหน้าต่าง Bluetooth…');
+      device = await navigator.bluetooth.requestDevice({
+        filters: [{ namePrefix: 'T-Echo' }],
+        optionalServices: [CFG_SERVICE],
+      });
+      const server = await device.gatt.connect();
+      const service = await server.getPrimaryService(CFG_SERVICE);
+      const rx = await service.getCharacteristic(CFG_RX);
+      const tx = await service.getCharacteristic(CFG_TX);
+      await tx.startNotifications();
+      await rx.writeValue(new TextEncoder().encode('{"cmd":"ota"}\n'));
+      log('BLE OTA: command sent to ' + (device.name || device.id));
+      setStatus('ส่งคำสั่ง OTA แล้ว — บอร์ดจะ reboot เป็น AdaDFU; รอ 2–3 วินาที แล้วกด Connect & Update (BLE)', 'ok');
+      await sleep(1500);
+    } catch (e) {
+      const m = e && e.message ? e.message : String(e);
+      setStatus('สั่ง OTA ทาง Bluetooth ไม่สำเร็จ: ' + m, 'err');
+      log('enter BLE OTA error: ' + (e && e.stack ? e.stack : e));
+    } finally {
+      try { if (device && device.gatt.connected) device.gatt.disconnect(); } catch {}
+      busy = false;
+      devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    }
+  }
+
   async function enterUsbDfu() {
     if (!navigator.serial) {
       setStatus('เบราว์เซอร์นี้ไม่รองรับ Web Serial — ใช้ Chrome/Edge บนคอมพิวเตอร์', 'err');
@@ -334,6 +370,7 @@ export function initUpdater() {
 
   $('testDfu').addEventListener('click', testConnection);
   $('enterUsbDfu').addEventListener('click', enterUsbDfu);
+  $('enterOtaBle').addEventListener('click', enterBleOta);
   $('backupCfg').addEventListener('click', backupConfig);
 
   loadManifest();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-lPjhBaYK.js"></script>
+  <script type="module" crossorigin src="./assets/index-DaiKtVYx.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-XC-166DG.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
         พร้อม RSSI, BME280 และสถานะแบตเตอรี่
       </p>
       <div id="version" class="version">กำลังตรวจเวอร์ชัน firmware…</div>
-      <div class="version-note">BLE Tools v3.2 · คู่มือ v1.18 · Full b127 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
+      <div class="version-note">BLE Tools v3.3 · คู่มือ v1.18 · Full b127 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
     </section>
 
     <div class="tabs" role="tablist">
@@ -47,8 +47,10 @@
             <li>บอร์ดจะรีสตาร์ทและโฆษณาชื่อ <code>AdaDFU</code></li>
           </ul>
           <div class="actions">
+            <button id="enterOtaBle" class="alt">เชื่อม Bluetooth → สั่งเข้า OTA</button>
             <button id="enterUsbDfu" class="alt">เชื่อม USB → เข้าโหมด UF2</button>
           </div>
+          <p class="hint"><b>สำคัญ:</b> หน้า Update เชื่อม Bluetooth กับ <code>AdaDFU</code> ได้เฉพาะตอนบอร์ดอยู่ในโหมด OTA/DFU — ถ้าอยู่โหมดแอปปกติ (หน้าที่ตั้งค่าเชื่อมได้) ให้กด <b>เชื่อม Bluetooth → สั่งเข้า OTA</b> ก่อน แล้วรอ 2–3 วินาที</p>
           <p class="hint">ถ้าไม่เห็นอุปกรณ์ ให้กด Reset 2 ครั้งเพื่อเข้า UF2/DFU แล้วใช้สาย USB แทน — หรือกดปุ่ม USB นี้เพื่อส่งคำสั่ง <code>dfu confirm</code> ทางสาย</p>
         </div>
 
