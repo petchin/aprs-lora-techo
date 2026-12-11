@@ -163,6 +163,7 @@ export function initConfig() {
   let rxBuffer = '';
   let connected = false;
   let configLoaded = false;
+  let configWait = null;
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
 
@@ -281,6 +282,20 @@ export function initConfig() {
     }
   }
 
+  function waitForConfig(ms) {
+    if (configLoaded) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        configWait = null;
+        resolve(false);
+      }, ms);
+      configWait = () => {
+        clearTimeout(timer);
+        resolve(true);
+      };
+    });
+  }
+
   function applyConfig(cfg) {
     if (!cfg) return;
     document.querySelectorAll('[data-cfg-key]').forEach((el) => {
@@ -300,6 +315,11 @@ export function initConfig() {
     configLoaded = true;
     const save = $('cfgSave');
     if (save) save.disabled = !connected;
+    if (configWait) {
+      const done = configWait;
+      configWait = null;
+      done(true);
+    }
   }
 
   function batteryLabel(pct) {
@@ -395,6 +415,9 @@ export function initConfig() {
       await send({ cmd: 'get' });
       await sleep(400);
       await send({ cmd: 'status' });
+      if (!(await waitForConfig(3000))) {
+        setConn('เชื่อมต่อ Bluetooth แล้ว แต่ไม่ได้รับ config — ดู Log ด้านล่าง หรือกดอ่านค่าอีกครั้ง', 'err');
+      }
     } catch (e) {
       const m = e && e.message ? e.message : String(e);
       setConn(m.includes('GATT Server is disconnected') ? 'GATT หลุด — Pair อุปกรณ์ใน Bluetooth ของระบบก่อน (PIN 123456) แล้ว refresh' : 'เชื่อมต่อไม่สำเร็จ: ' + m, 'err');
@@ -460,6 +483,7 @@ export function initConfig() {
       setConn('กำลังเลือกพอร์ต USB…');
       const port = await navigator.serial.requestPort();
       await port.open({ baudRate: 115200 });
+      try { await port.setSignals({ dataTerminalReady: true, requestToSend: true }); } catch {}
       serialPort = port;
       rxBuffer = '';
       serialReadLoop(port);
@@ -470,6 +494,9 @@ export function initConfig() {
       await send({ cmd: 'get' });
       await sleep(400);
       await send({ cmd: 'status' });
+      if (!(await waitForConfig(3000))) {
+        setConn('เชื่อมต่อ USB แล้ว แต่ไม่ได้รับ config — ตรวจว่าเลือกพอร์ต T-Echo (ไม่ใช่ bootloader) และดู Log', 'err');
+      }
     } catch (e) {
       const m = e && e.message ? e.message : String(e);
       setConn('เชื่อมต่อ USB ไม่สำเร็จ: ' + m, 'err');
@@ -540,8 +567,11 @@ export function initConfig() {
     const save = $('cfgSave');
     if (save) save.disabled = true;
     await send({ cmd: 'get' });
-    await sleep(400);
+    await sleep(300);
     await send({ cmd: 'status' });
+    if (!(await waitForConfig(3000))) {
+      setConn('อ่านค่าไม่สำเร็จ: ไม่ได้รับ config ภายใน 3 วินาที — ดู Log และตรวจพอร์ต/สาย', 'err');
+    }
   }
 
   function exportConfig() {
@@ -599,7 +629,9 @@ export function initConfig() {
     setEnabled(false);
     rxChar = txChar = null;
   });
-  $('cfgRead').addEventListener('click', readAll);
+  $('cfgRead').addEventListener('click', async () => {
+    try { await readAll(); } catch (e) { setConn('อ่านค่าไม่สำเร็จ: ' + e.message, 'err'); }
+  });
   $('cfgSave').addEventListener('click', saveConfig);
   $('cfgSendMsg').addEventListener('click', sendMessage);
   $('cfgBeacon').addEventListener('click', sendBeacon);
