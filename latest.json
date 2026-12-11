@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b125",
+  "version": "1.0.0-b126",
   "released": "2026-12-11",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "RX popup with station type/distance/RSSI/SNR; touch backlight levels; Clock; 16x16 icons; USB UF2",
+  "notes": "Touch pad NOPULL fix; RX popup details; backlight levels; Clock; USB UF2; BLE Tools v3.2",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b125",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b125-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b125-s140v6.uf2",
-    "sha256": "8a63bfe1afd678c85bdbbf40e121952fa31baca09aafd6962659db0bb1d01754"
+    "version": "1.0alpha-b126",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b126-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b126-s140v6.uf2",
+    "sha256": "693a01792043c2a0001a60ab655541cde4ffc05d32b7d89b7b9c6d62a01654e1"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b125",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b125-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b125.uf2",
-    "sha256": "5e10f71b46dcd3e1e5d1303d1f9ff5cb7f21ae3cb9c8db2a9217cbb2909b9ed6"
+    "version": "1.0alpha-b126",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b126-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b126.uf2",
+    "sha256": "91a87fdd9160ec4a7c97fba1376f4468c865d03b7848f422d4761a4cdc79f3ce"
   },
   "min": {
     "label": "Minimal (0.1.1)",
