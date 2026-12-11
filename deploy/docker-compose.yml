@@ -1,0 +1,22 @@
+name: aprs-lora-site
+
+# เว็บไซต์ aprs-lora.pizones.com ให้บริการผ่าน Cloudflare Tunnel เดิม
+# (tunnel "raspberry-pi5") ที่ route มาที่ http://localhost:8099
+# ไม่มี cloudflared container แยกในโปรเจกต์นี้แล้ว
+
+services:
+  site:
+    image: nginx:1.27-alpine
+    container_name: aprs-lora-site
+    restart: unless-stopped
+    volumes:
+      - ../site:/usr/share/nginx/html:ro
+      - ./site.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8099:80"
+    networks:
+      - site
+
+networks:
+  site:
+    name: aprs-lora-site

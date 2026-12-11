@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-CeG6Icne.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dt0ABipe.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Ba3rmgBW.css">
 </head>
 <body>
@@ -50,10 +50,22 @@
         </div>
 
         <div class="card">
+          <h2>0. ก่อนอัปเดต: สำรอง config</h2>
+          <p>ดึงค่าเดิมจากเครื่องเก็บเป็นไฟล์ JSON ก่อน เพื่อกู้คืนหลังอัปเดต</p>
+          <button id="backupCfg" class="alt">ดาวน์โหลด config เดิม</button>
+          <div id="backupStatus" class="status"></div>
+          <p class="hint">บอร์ดต้องอยู่ในโหมดแอป (ไม่ใช่ OTA) และเปิด Bluetooth ไว้</p>
+        </div>
+
+        <div class="card">
           <h2>2. เลือกเฟิร์มแวร์</h2>
           <div id="devices" class="devices">
             <div class="loading">กำลังโหลดรายการ…</div>
           </div>
+          <div class="actions">
+            <button id="testDfu" class="alt">ทดสอบเชื่อมต่อ DFU</button>
+          </div>
+          <div id="testStatus" class="status"></div>
           <div id="status" class="status">กำลังเตรียม…</div>
           <div class="bar"><div id="bar"></div></div>
           <div id="progress" class="progress"></div>

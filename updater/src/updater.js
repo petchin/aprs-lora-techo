@@ -12,6 +12,13 @@ export function initUpdater() {
   const progressEl = $('progress');
   const versionEl = $('version');
   const devicesEl = $('devices');
+  const backupStatusEl = $('backupStatus');
+  const testStatusEl = $('testStatus');
+  const DFU_SERVICE = '0000fe59-0000-1000-8000-00805f9b34fb';
+  const CFG_SERVICE = 'f4e40001-7e5c-4b8a-9c1d-2a4f4c454b00';
+  const CFG_RX = 'f4e40002-7e5c-4b8a-9c1d-2a4f4c454b00';
+  const CFG_TX = 'f4e40003-7e5c-4b8a-9c1d-2a4f4c454b00';
+  let selectedDfu = null;
   if (!statusEl || !devicesEl) return;
 
   let manifest = null;
@@ -95,6 +102,99 @@ export function initUpdater() {
     return { init, image };
   }
 
+  function setBackup(msg, cls = '') {
+    backupStatusEl.textContent = msg;
+    backupStatusEl.className = 'status ' + cls;
+  }
+
+  function setTest(msg, cls = '') {
+    testStatusEl.textContent = msg;
+    testStatusEl.className = 'status ' + cls;
+  }
+
+  async function backupConfig() {
+    if (!navigator.bluetooth) {
+      setBackup('เบราว์เซอร์ไม่รองรับ Web Bluetooth', 'err');
+      return;
+    }
+    try {
+      setBackup('เลือก T-Echo (โหมดแอป) ในหน้าต่าง Bluetooth…');
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ namePrefix: 'T-Echo' }],
+        optionalServices: [CFG_SERVICE],
+      });
+      const server = await device.gatt.connect();
+      const service = await server.getPrimaryService(CFG_SERVICE);
+      const rx = await service.getCharacteristic(CFG_RX);
+      const tx = await service.getCharacteristic(CFG_TX);
+      await tx.startNotifications();
+
+      let buffer = '';
+      let config = null;
+      let done;
+      const finished = new Promise((resolve) => { done = resolve; });
+      const decoder = new TextDecoder();
+      const handler = (event) => {
+        const v = event.target.value;
+        buffer += decoder.decode(new Uint8Array(v.buffer, v.byteOffset, v.byteLength), { stream: true });
+        let i;
+        while ((i = buffer.indexOf('\n')) >= 0) {
+          const line = buffer.slice(0, i).trim();
+          buffer = buffer.slice(i + 1);
+          if (!line) continue;
+          try {
+            const msg = JSON.parse(line);
+            if (msg.config) { config = msg.config; done(); }
+          } catch {}
+        }
+      };
+      tx.addEventListener('characteristicvaluechanged', handler);
+      await rx.writeValue(new TextEncoder().encode('{"cmd":"get"}\n'));
+      await Promise.race([
+        finished,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('อ่าน config ไม่ตอบกลับภายใน 5 วินาที')), 5000)),
+      ]);
+      tx.removeEventListener('characteristicvaluechanged', handler);
+      device.gatt.disconnect();
+      if (!config) throw new Error('ไม่ได้รับ config จากอุปกรณ์');
+
+      const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), config }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `aprs-techo-config-before-update-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setBackup('สำรอง config สำเร็จ — เก็บไฟล์ไว้ก่อนอัปเดต', 'ok');
+      log('backup config: ' + a.download);
+    } catch (e) {
+      setBackup('สำรองไม่สำเร็จ: ' + (e && e.message ? e.message : e), 'err');
+      log('backup error: ' + (e && e.stack ? e.stack : e));
+    }
+  }
+
+  async function testConnection() {
+    if (!navigator.bluetooth) {
+      setTest('เบราว์เซอร์ไม่รองรับ Web Bluetooth', 'err');
+      return;
+    }
+    try {
+      setTest('เลือกอุปกรณ์ DFU (AdaDFU) ในหน้าต่าง Bluetooth…');
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ services: [DFU_SERVICE] }, { namePrefix: 'AdaDFU' }],
+        optionalServices: [DFU_SERVICE],
+      });
+      const server = await device.gatt.connect();
+      const service = await server.getPrimaryService(DFU_SERVICE);
+      const chars = await service.getCharacteristics();
+      selectedDfu = device;
+      setTest(`เชื่อมต่อสำเร็จ: ${device.name || device.id} (DFU service, ${chars.length} characteristics) — พร้อมอัปเดต`, 'ok');
+      log('test DFU OK: ' + (device.name || device.id));
+    } catch (e) {
+      setTest('ทดสอบไม่สำเร็จ: ' + (e && e.message ? e.message : e), 'err');
+      log('test DFU error: ' + (e && e.stack ? e.stack : e));
+    }
+  }
+
   async function update(deviceInfo) {
     if (busy) return;
     if (!navigator.bluetooth) {
@@ -107,13 +207,16 @@ export function initUpdater() {
     progressEl.textContent = '';
     devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = true));
     try {
-      // Web Bluetooth ต้องเรียกจาก user gesture โดยตรง: เลือกอุปกรณ์ก่อนดาวน์โหลด
-      const DFU_SERVICE = '0000fe59-0000-1000-8000-00805f9b34fb';
-      setStatus('เลือกอุปกรณ์ DFU ในหน้าต่าง Bluetooth…');
-      const device = await navigator.bluetooth.requestDevice({
-        filters: [{ services: [DFU_SERVICE] }, { namePrefix: 'AdaDFU' }],
-        optionalServices: [DFU_SERVICE],
-      });
+      // ถ้าเพิ่งทดสอบเชื่อมต่อไว้ ให้ใช้ device เดิมได้เลย; ถ้าไม่มีค่อยเลือกใหม่
+      let device = selectedDfu;
+      if (!device || !device.gatt.connected) {
+        setStatus('เลือกอุปกรณ์ DFU (AdaDFU) ในหน้าต่าง Bluetooth…');
+        device = await navigator.bluetooth.requestDevice({
+          filters: [{ services: [DFU_SERVICE] }, { namePrefix: 'AdaDFU' }],
+          optionalServices: [DFU_SERVICE],
+        });
+        selectedDfu = device;
+      }
       log('เลือกอุปกรณ์: ' + (device.name || device.id));
 
       setStatus('ดาวน์โหลดและตรวจแพ็กเกจ…');
@@ -143,6 +246,9 @@ export function initUpdater() {
       devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = false));
     }
   }
+
+  $('testDfu').addEventListener('click', testConnection);
+  $('backupCfg').addEventListener('click', backupConfig);
 
   loadManifest();
 }
