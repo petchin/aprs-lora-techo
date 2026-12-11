@@ -6,6 +6,7 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 - Default callsign: **E23BMY-12**
 - Frequency: **433.775 MHz**, SF12, BW125, CR4/5
 - Hardware: nRF52840, SX1262, L76K GNSS, 1.54" 200×200 e-paper, BME280
+- Default mode: **Digi + Tracker (mode 2)** — existing configs are migrated once on update
 - License: **GPL-3.0**
 
 > This repository is the update channel used by
@@ -18,17 +19,17 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 
 | Firmware | UF2 (USB drag & drop) | DFU ZIP (Serial / BLE OTA) |
 |---|---|---|
-| Full **S140 v6** (primary) | [Full-b119-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6.uf2) | [Full-b119-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6-dfu.zip) |
-| Full **S140 v7** (optional) | [Full-b119.uf2](firmware/APRS-TH-TEcho-Plus-Full-b119.uf2) | [Full-b119-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b119-dfu.zip) |
+| Full **S140 v6** (primary) | [Full-b120-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b120-s140v6.uf2) | [Full-b120-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b120-s140v6-dfu.zip) |
+| Full **S140 v7** (optional) | [Full-b120.uf2](firmware/APRS-TH-TEcho-Plus-Full-b120.uf2) | [Full-b120-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b120-dfu.zip) |
 | Minimal (ESP32APRS_LoRa port) | [Min-0.1.1.uf2](firmware/APRS-TH-TEcho-Plus-Min-0.1.1.uf2) | [Min-0.1.1-dfu.zip](firmware/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip) |
 
 SHA256:
 
 ```
-c9b6a720a5b300e2b61ed78c951f4f4c44843cf51405be038a0e49f09f7a26a5  Full-b119-s140v6-dfu.zip
-4aa19d7e00e607c8eb094615609ac56c99a37eae8fc7cfed37fe190c91dbd0c5  Full-b119-dfu.zip
-1b6676c6ac31fab3b639098ee7438b138164be4534b99b936029a92b5e123881  Full-b119-s140v6.uf2
-3fb23f5930cc8adfe8a426e3ad539902b9f5c4b4c535b1e7b75d3d6639bc758e  Full-b119.uf2
+4b04d0fbd92463ed671b9940f9a0e3d2a374cd1f9a6741e481f079b31cf80ec0  Full-b120-s140v6-dfu.zip
+a4fe9f3e13d99d9ec6e22cfc15ece173fa7435098a25a094efac457a1918222d  Full-b120-dfu.zip
+4df8e31d43460963f531cd3104def74d0f6ad83100aecec8a801d61daa295f0a  Full-b120-s140v6.uf2
+af5454316c4f6ff474d2cacf4ddaa2b90ae9115423e6c5868b23f5d8aee3d09c  Full-b120.uf2
 3b572e9feddb527bc7201992e743c8946a26c37638ec418260595004d1e30cb8  Min-0.1.1-dfu.zip
 5ec789c5f190e165d26873f9a15a3424e2d3433291933398e68cd8c506b489c8  Min-0.1.1.uf2
 ```
@@ -70,7 +71,7 @@ Use the `.zip` package (not `.uf2`), and set Packet Receipt Notification
 
 ```bash
 python3 -m pip install --user adafruit-nrfutil
-adafruit-nrfutil dfu serial -pkg APRS-TH-TEcho-Plus-Full-b118-dfu.zip -p /dev/ttyACM0 -b 115200
+adafruit-nrfutil dfu serial -pkg APRS-TH-TEcho-Plus-Full-b120-dfu.zip -p /dev/ttyACM0 -b 115200
 ```
 
 ### 4. SWD / J-Link recovery

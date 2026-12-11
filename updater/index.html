@@ -27,7 +27,7 @@
         พร้อม RSSI, BME280 และสถานะแบตเตอรี่
       </p>
       <div id="version" class="version">กำลังตรวจเวอร์ชัน firmware…</div>
-      <div class="version-note">BLE Tools v1.8 · คู่มือ v1.8 · Full b118 / Minimal 0.1.1</div>
+      <div class="version-note">BLE Tools v1.9 · คู่มือ v1.11 · Full b120 / Minimal 0.1.1</div>
     </section>
 
     <div class="tabs" role="tablist">
@@ -76,10 +76,10 @@
         <h2>ดาวน์โหลดไฟล์ firmware</h2>
         <p>ดาวน์โหลดเก็บไว้แฟลชผ่าน USB หรือสำรองไว้กู้คืน</p>
         <div class="actions">
-          <a class="btn" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b119.uf2" download>Full .uf2 (b119, S140 v7)</a>
-          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b119-s140v6.uf2" download>Full .uf2 (b119, S140 v6)</a>
-          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b119-s140v6-dfu.zip" download>Full DFU .zip (v6)</a>
-          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b119-dfu.zip" download>Full DFU .zip (v7)</a>
+          <a class="btn" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b120.uf2" download>Full .uf2 (b120, S140 v7)</a>
+          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b120-s140v6.uf2" download>Full .uf2 (b120, S140 v6)</a>
+          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b120-s140v6-dfu.zip" download>Full DFU .zip (v6)</a>
+          <a class="btn alt" href="/downloads/full/APRS-TH-TEcho-Plus-Full-b120-dfu.zip" download>Full DFU .zip (v7)</a>
           <a class="btn" href="/downloads/min/APRS-TH-TEcho-Plus-Min-0.1.1.uf2" download>Minimal .uf2 (0.1.1)</a>
           <a class="btn alt" href="/downloads/min/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip" download>Minimal DFU .zip</a>
         </div>
@@ -192,10 +192,21 @@
       </div>
 
       <section class="card">
-        <h2>โหมด IGate / Digipeater</h2>
+        <h2>โหมดการทำงาน / IGate / Digipeater</h2>
+        <label>โหมดหลักของเครื่อง
+          <select id="cfgMode">
+            <option value="2" selected>Digi + Tracker (ค่าเริ่มต้น — ใช้ได้ทั้งสอง)</option>
+            <option value="1">Tracker only (ส่งพิกัดอย่างเดียว)</option>
+            <option value="0">Digipeater only (ทวนสัญญาณอย่างเดียว)</option>
+          </select>
+        </label>
         <label class="check"><input type="checkbox" id="cfgIgate" /> เปิด IGate ผ่าน host (USB/BLE KISS)</label>
         <label class="check"><input type="checkbox" id="cfgDigi" /> เปิด Digipeater (WIDE1-1 + WIDE2)</label>
         <label class="check"><input type="checkbox" id="cfgDigiAuto" /> Digi อัตโนมัติเมื่อไม่มี host/iGate</label>
+        <p class="hint">
+          ถ้าต้องการทั้ง Digi และ Tracker ให้เลือก <b>Digi + Tracker</b> และเปิด <b>Digipeater</b> —
+          ค่าเริ่มต้นของ firmware b120 ขึ้นไปคือเปิดทั้งคู่ให้แล้ว
+        </p>
         <p class="hint">
           T-Echo ไม่มี WiFi: IGate ต้องต่อ host ที่มีเน็ต (Raspberry Pi/PC/มือถือ) ผ่าน USB/BLE KISS
           แล้วให้ host รัน aprx/APRS-IS — อุปกรณ์ทำหน้าที่เป็น LoRa TNC

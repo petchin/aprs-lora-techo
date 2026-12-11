@@ -59,6 +59,7 @@ export function initConfig() {
     if (cfg.wxIntervalMin !== undefined) $('cfgWxInterval').value = cfg.wxIntervalMin;
     if (cfg.telemetryIntervalMin !== undefined) $('cfgTelemetryInterval').value = cfg.telemetryIntervalMin;
     if (cfg.tncProtocol !== undefined) $('cfgIgate').checked = (cfg.tncProtocol === 2);
+    if (cfg.mode !== undefined) $('cfgMode').value = String(cfg.mode);
     if (cfg.digiMode !== undefined) $('cfgDigi').checked = (cfg.digiMode > 0);
     if (cfg.digiAuto !== undefined) $('cfgDigiAuto').checked = !!cfg.digiAuto;
   }
@@ -170,6 +171,7 @@ export function initConfig() {
       remoteEnabled: $('cfgRemote').checked,
       managers: $('cfgManagers').value.trim(),
       tncProtocol: $('cfgIgate').checked ? 2 : 0,
+      mode: parseInt($('cfgMode').value, 10),
       digiMode: $('cfgDigi').checked ? 2 : 0,
       digiAuto: $('cfgDigiAuto').checked,
     };

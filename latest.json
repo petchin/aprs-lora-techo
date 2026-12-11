@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b119",
+  "version": "1.0.0-b120",
   "released": "2026-12-11",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "S140 v6 primary, WX scene (BME280 temp/hum/press), RSSI, BLE Tools",
+  "notes": "S140 v6 primary, default mode 2 (Digi+Tracker) incl. migration from v1 config, WX scene, RSSI, BLE Tools",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b119",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119-s140v6.uf2",
-    "sha256": "c9b6a720a5b300e2b61ed78c951f4f4c44843cf51405be038a0e49f09f7a26a5"
+    "version": "1.0alpha-b120",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120-s140v6.uf2",
+    "sha256": "4b04d0fbd92463ed671b9940f9a0e3d2a374cd1f9a6741e481f079b31cf80ec0"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b119",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b119.uf2",
-    "sha256": "4aa19d7e00e607c8eb094615609ac56c99a37eae8fc7cfed37fe190c91dbd0c5"
+    "version": "1.0alpha-b120",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b120.uf2",
+    "sha256": "a4fe9f3e13d99d9ec6e22cfc15ece173fa7435098a25a094efac457a1918222d"
   },
   "min": {
     "label": "Minimal (0.1.1)",
