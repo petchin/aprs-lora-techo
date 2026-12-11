@@ -11,6 +11,9 @@ export function initConfig() {
   let device = null;
   let rxChar = null;
   let txChar = null;
+  let bleDisconnecting = false;
+  let serialPort = null;
+  let serialReader = null;
   let rxBuffer = '';
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
@@ -39,10 +42,33 @@ export function initConfig() {
   }
 
   async function send(obj) {
-    if (!rxChar) throw new Error('ยังไม่ได้เชื่อมต่อ');
     const data = encoder.encode(JSON.stringify(obj) + '\n');
     log('→ ' + JSON.stringify(obj));
-    await rxChar.writeValue(data);
+    if (rxChar) {
+      await rxChar.writeValue(data);
+      return;
+    }
+    if (serialPort && serialPort.writable) {
+      const writer = serialPort.writable.getWriter();
+      try {
+        await writer.write(data);
+      } finally {
+        writer.releaseLock();
+      }
+      return;
+    }
+    throw new Error('ยังไม่ได้เชื่อมต่อ');
+  }
+
+  function feedBytes(bytes) {
+    if (!bytes || !bytes.length) return;
+    rxBuffer += decoder.decode(bytes, { stream: true });
+    let i;
+    while ((i = rxBuffer.indexOf('\n')) >= 0) {
+      const line = rxBuffer.slice(0, i);
+      rxBuffer = rxBuffer.slice(i + 1);
+      handleLine(line);
+    }
   }
 
   function applyConfig(cfg) {
@@ -51,6 +77,7 @@ export function initConfig() {
     if (cfg.comment !== undefined) $('cfgComment').value = cfg.comment;
     if (cfg.msgText !== undefined) $('cfgMsgText').value = cfg.msgText;
     if (cfg.callsign !== undefined) $('cfgCallsign').value = cfg.callsign;
+    if (cfg.bleEnabled !== undefined) $('cfgBle').checked = !!cfg.bleEnabled;
     if (cfg.showRssi !== undefined) $('cfgShowRssi').checked = !!cfg.showRssi;
     if (cfg.wxSensorActive !== undefined) $('cfgWxSensor').checked = !!cfg.wxSensorActive;
     if (cfg.sendBatteryTelemetry !== undefined) $('cfgBattTelemetry').checked = !!cfg.sendBatteryTelemetry;
@@ -75,6 +102,15 @@ export function initConfig() {
   function applyStatus(st) {
     if (!st) return;
     setStats('cfgFw', `${st.version || '?'} · ${st.build || ''}`);
+    if (st.ble) {
+      const b = st.ble;
+      let txt;
+      if (b.err) txt = 'ผิดพลาด: ' + b.err;
+      else if (b.on) txt = b.conn ? 'เปิด · มีอุปกรณ์เชื่อมต่อ' : 'เปิด · กำลังกระจายสัญญาณ';
+      else if (b.up) txt = 'ปิด (stack พร้อม)';
+      else txt = 'ปิด';
+      setStats('cfgBleState', txt);
+    }
     if (st.radio) {
       setStats('cfgRssi', `${st.radio.lastRssi ?? '-'} dBm / ${st.radio.lastSnr ?? '-'} dB`);
       setStats('cfgCounts', `${st.radio.txCount ?? '-'} / ${st.radio.rxCount ?? '-'}`);
@@ -110,17 +146,11 @@ export function initConfig() {
 
   function handleNotification(event) {
     const v = event.target.value;
-    const bytes = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
-    rxBuffer += decoder.decode(bytes, { stream: true });
-    let i;
-    while ((i = rxBuffer.indexOf('\n')) >= 0) {
-      const line = rxBuffer.slice(0, i);
-      rxBuffer = rxBuffer.slice(i + 1);
-      handleLine(line);
-    }
+    feedBytes(new Uint8Array(v.buffer, v.byteOffset, v.byteLength));
   }
 
   async function connect() {
+    if (serialPort) await closeUsb();
     if (!navigator.bluetooth) {
       setConn('เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth — ใช้ Chrome/Edge (Android/คอม)', 'err');
       return;
@@ -133,9 +163,13 @@ export function initConfig() {
         optionalServices: [CFG_SERVICE],
       });
       device.addEventListener('gattserverdisconnected', () => {
+        rxChar = txChar = null;
+        if (bleDisconnecting) {
+          bleDisconnecting = false;
+          return;
+        }
         setConn('ขาดการเชื่อมต่อ', 'err');
         setEnabled(false);
-        rxChar = txChar = null;
       });
       log('เลือกอุปกรณ์: ' + (device.name || device.id));
       setConn('กำลังเชื่อมต่อ GATT…');
@@ -160,6 +194,80 @@ export function initConfig() {
 
   function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
+  async function closeUsb() {
+    const port = serialPort;
+    serialPort = null;
+    if (serialReader) {
+      try { await serialReader.cancel(); } catch {}
+      serialReader = null;
+    }
+    if (port) {
+      await sleep(100);
+      try { await port.close(); } catch {}
+    }
+  }
+
+  async function serialReadLoop(port) {
+    try {
+      while (port.readable) {
+        const reader = port.readable.getReader();
+        serialReader = reader;
+        try {
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (value) feedBytes(value);
+          }
+        } finally {
+          try { reader.releaseLock(); } catch {}
+          if (serialReader === reader) serialReader = null;
+        }
+        return;
+      }
+    } catch (e) {
+      if (serialPort === port) {
+        log('USB อ่านไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+        setConn('USB หลุด — กด "เชื่อมต่อ USB" ใหม่', 'err');
+        setEnabled(false);
+        serialPort = null;
+      }
+    }
+  }
+
+  async function connectUsb() {
+    if (!navigator.serial) {
+      setConn('เบราว์เซอร์นี้ไม่รองรับ Web Serial — ใช้ Chrome/Edge บนคอมพิวเตอร์', 'err');
+      return;
+    }
+    if (device && device.gatt.connected) {
+      bleDisconnecting = true;
+      device.gatt.disconnect();
+      rxChar = txChar = null;
+    }
+    try {
+      setEnabled(false);
+      setConn('กำลังเลือกพอร์ต USB…');
+      const port = await navigator.serial.requestPort();
+      await port.open({ baudRate: 115200 });
+      serialPort = port;
+      rxBuffer = '';
+      serialReadLoop(port);
+      await sleep(1200);
+      setEnabled(true);
+      setConn('เชื่อมต่อ USB แล้ว (115200)', 'ok');
+      log('USB Serial @115200');
+      await send({ cmd: 'get' });
+      await sleep(300);
+      await send({ cmd: 'status' });
+    } catch (e) {
+      const m = e && e.message ? e.message : String(e);
+      setConn('เชื่อมต่อ USB ไม่สำเร็จ: ' + m, 'err');
+      log('USB error: ' + (e && e.stack ? e.stack : e));
+      await closeUsb();
+      setEnabled(false);
+    }
+  }
+
   function collectConfig() {
     const cfg = {
       status: $('cfgStatus').value,
@@ -171,6 +279,7 @@ export function initConfig() {
       remoteEnabled: $('cfgRemote').checked,
       managers: $('cfgManagers').value.trim(),
       tncProtocol: $('cfgIgate').checked ? 2 : 0,
+      bleEnabled: $('cfgBle').checked,
       mode: parseInt($('cfgMode').value, 10),
       digiMode: $('cfgDigi').checked ? 2 : 0,
       digiAuto: $('cfgDigiAuto').checked,
@@ -241,8 +350,13 @@ export function initConfig() {
   }
 
   $('cfgConnect').addEventListener('click', connect);
-  $('cfgDisconnect').addEventListener('click', () => {
-    if (device && device.gatt.connected) device.gatt.disconnect();
+  $('cfgConnectUsb').addEventListener('click', connectUsb);
+  $('cfgDisconnect').addEventListener('click', async () => {
+    if (device && device.gatt.connected) {
+      bleDisconnecting = true;
+      device.gatt.disconnect();
+    }
+    await closeUsb();
     setConn('ตัดการเชื่อมต่อแล้ว');
     setEnabled(false);
     rxChar = txChar = null;

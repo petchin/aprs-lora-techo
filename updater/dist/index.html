@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-BBl5RR74.js"></script>
+  <script type="module" crossorigin src="./assets/index-Hf5J37NA.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DniIEpc1.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
         พร้อม RSSI, BME280 และสถานะแบตเตอรี่
       </p>
       <div id="version" class="version">กำลังตรวจเวอร์ชัน firmware…</div>
-      <div class="version-note">BLE Tools v1.9 · คู่มือ v1.11 · Full b120 / Minimal 0.1.1</div>
+      <div class="version-note">BLE Tools v2.0 · คู่มือ v1.12 · Full b120 / Minimal 0.1.1 · Bluetooth + USB Serial</div>
     </section>
 
     <div class="tabs" role="tablist">
@@ -149,6 +149,7 @@
           <label>Callsign
             <input id="cfgCallsign" maxlength="15" placeholder="E23BMY-12" />
           </label>
+          <label class="check"><input type="checkbox" id="cfgBle" /> เปิด Bluetooth (BLE Config/KISS) — ใช้กู้กรณีมองไม่เห็นในหน้าเว็บ</label>
           <label class="check"><input type="checkbox" id="cfgShowRssi" /> แสดง RSSI บนหน้าจอ Home</label>
           <label class="check"><input type="checkbox" id="cfgWxSensor" /> เปิด BME280 / ส่งข้อมูลอากาศ (WX)</label>
           <label class="check"><input type="checkbox" id="cfgBattTelemetry" /> ส่ง telemetry แบตเตอรี่ขึ้น APRS</label>
@@ -163,6 +164,7 @@
           <h2>สถานะเครื่อง</h2>
           <table class="stats">
             <tr><td>Firmware</td><td id="cfgFw">-</td></tr>
+            <tr><td>Bluetooth</td><td id="cfgBleState">-</td></tr>
             <tr><td>RSSI / SNR</td><td id="cfgRssi">-</td></tr>
             <tr><td>TX / RX</td><td id="cfgCounts">-</td></tr>
             <tr><td>BME280</td><td id="cfgWx">-</td></tr>
@@ -185,12 +187,14 @@
       <div class="card">
         <h2>เชื่อมต่ออุปกรณ์</h2>
         <div class="actions">
-          <button id="cfgConnect">เชื่อมต่อ T-Echo</button>
+          <button id="cfgConnect">เชื่อมต่อ Bluetooth</button>
+          <button id="cfgConnectUsb" class="alt">เชื่อมต่อ USB (สำรอง)</button>
           <button id="cfgRead" class="alt" disabled>อ่านค่าจากเครื่อง</button>
           <button id="cfgDisconnect" class="alt" disabled>ตัดการเชื่อมต่อ</button>
         </div>
         <div id="cfgConn" class="conn">ยังไม่ได้เชื่อมต่อ</div>
-        <p class="hint">เปิด Bluetooth ในเมนู Full ครั้งแรก: <code>Bluetooth → Bluetooth = เปิด</code>; PIN เริ่มต้น <code>123456</code></p>
+        <p class="hint">Bluetooth: เปิดในเมนู Full — <code>Bluetooth → Bluetooth = เปิด</code>; PIN เริ่มต้น <code>123456</code> — ชื่อเครื่องจะขึ้นในหน้าเลือกอุปกรณ์</p>
+        <p class="hint">USB สำรอง: เสียบสายข้อมูล USB-A → USB-C แล้วกด “เชื่อมต่อ USB” (Chrome/Edge บนคอมพิวเตอร์) ใช้ Web Serial 115200 baud — ถ้าเปิด Bluetooth ไม่ขึ้น ให้ใช้ช่องทางนี้เปิด BLE ในแท็บตั้งค่า</p>
       </div>
 
       <section class="card">

@@ -7,6 +7,7 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 - Frequency: **433.775 MHz**, SF12, BW125, CR4/5
 - Hardware: nRF52840, SX1262, L76K GNSS, 1.54" 200×200 e-paper, BME280
 - Default mode: **Digi + Tracker (mode 2)** — existing configs are migrated once on update
+- Bluetooth is **OFF by default** for boot safety; enable it in the device menu or over USB Serial
 - License: **GPL-3.0**
 
 > This repository is the update channel used by
@@ -66,6 +67,20 @@ Use the `.zip` package (not `.uf2`), and set Packet Receipt Notification
 1. Press **RESET twice** quickly → drive `NICENANO` (or `TECHOBOOT`/`NRF52`).
 2. Copy the `.uf2` to the drive.
 3. Wait for reboot.
+
+### Configuration without Bluetooth (USB Serial)
+
+If the device does not appear in Bluetooth, the **Config / messages** tab now
+has a **Connect USB (backup)** button. It uses Web Serial at 115200 baud and
+speaks the same JSON protocol as Bluetooth.
+
+1. Connect a data-capable USB-A → USB-C cable.
+2. Open <https://aprs-lora.pizones.com/tools/#config> in desktop Chrome/Edge.
+3. Click **Connect USB (backup)** and select the T-Echo serial port.
+4. Tick **Enable Bluetooth (BLE Config/KISS)** and save if you want BLE back.
+
+The page also shows the live BLE state (`off`, advertising, connected, or the
+firmware error) in the status table.
 
 ### 3. USB Serial DFU
 

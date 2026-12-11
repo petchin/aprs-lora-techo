@@ -3,7 +3,7 @@
   "version": "1.0.0-b120",
   "released": "2026-12-11",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "S140 v6 primary, default mode 2 (Digi+Tracker) incl. migration from v1 config, WX scene, RSSI, BLE Tools",
+  "notes": "S140 v6 primary, mode 2 default (Digi+Tracker), WX screen, BLE Tools v2.0 with USB Serial fallback",
   "full": {
     "label": "Full (S140 v6, primary)",
     "version": "1.0alpha-b120",

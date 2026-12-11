@@ -1,8 +1,14 @@
 # BLE Tools (web app)
 
 Two tabs: firmware update (Web Bluetooth DFU) and config/messages (status,
-sensor, battery, main mode, IGate/Digi/Auto, backup/import, reboot). Includes
-direct firmware downloads for S140 v6/v7 and optional Meshtastic reference links.
+sensor, battery, main mode, IGate/Digi/Auto, backup/import, reboot).
+
+The config tab supports two transports:
+- **Bluetooth LE** (Web Bluetooth, PIN 123456)
+- **USB Serial** (Web Serial, 115200 baud) as a backup when BLE is off or not visible
+
+The USB path can enable Bluetooth again via the "Enable Bluetooth" checkbox.
+A live BLE state row reports off / advertising / connected / firmware error.
 
 Deploy `dist/` to `https://aprs-lora.pizones.com/tools/`.
 
