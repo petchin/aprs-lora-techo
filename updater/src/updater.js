@@ -311,7 +311,11 @@ export function initUpdater() {
       setTest(`เชื่อมต่อสำเร็จ: ${device.name || device.id} (DFU service, ${chars.length} characteristics) — พร้อมอัปเดต`, 'ok');
       log('test DFU OK: ' + (device.name || device.id));
     } catch (e) {
-      setTest('ทดสอบไม่สำเร็จ: ' + (e && e.message ? e.message : e), 'err');
+      let m = e && e.message ? e.message : String(e);
+      if (m.includes('Unable to find DFU service')) {
+        m = 'ไม่พบ DFU service — อุปกรณ์ที่เลือกอาจเป็นโหมดแอป T-Echo. สั่งเข้า OTA ก่อน หรือใช้ USB UF2';
+      }
+      setTest('ทดสอบไม่สำเร็จ: ' + m, 'err');
       log('test DFU error: ' + (e && e.stack ? e.stack : e));
     }
   }
@@ -360,7 +364,11 @@ export function initUpdater() {
       setStatus('อัปเดตเสร็จ! บอร์ดจะรีสตาร์ทเป็นเฟิร์มแวร์ใหม่', 'ok');
       log('อัปเดตเสร็จสมบูรณ์');
     } catch (e) {
-      setStatus('ล้มเหลว: ' + (e && e.message ? e.message : e), 'err');
+      let m = e && e.message ? e.message : String(e);
+      if (m.includes('Unable to find DFU service')) {
+        m = 'อุปกรณ์ที่เลือกไม่ใช่ AdaDFU (อาจเป็นโหมดแอป T-Echo). กด "เชื่อม Bluetooth → สั่งเข้า OTA" ก่อน แล้วเลือก AdaDFU; ถ้าไม่ขึ้นให้ใช้ USB UF2';
+      }
+      setStatus('ล้มเหลว: ' + m, 'err');
       log('error: ' + (e && e.stack ? e.stack : e));
     } finally {
       busy = false;
