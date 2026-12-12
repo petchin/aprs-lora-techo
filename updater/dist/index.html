@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>APRS LoRa T-Echo Plus — BLE Tools</title>
-  <script type="module" crossorigin src="./assets/index-BYVBnSIX.js"></script>
+  <script type="module" crossorigin src="./assets/index-D2k9Ckvx.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-XC-166DG.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
         พร้อม RSSI, BME280 และสถานะแบตเตอรี่
       </p>
       <div id="version" class="version">กำลังตรวจเวอร์ชัน firmware…</div>
-      <div class="version-note">BLE Tools v3.3 · คู่มือ v1.18 · Full b128 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
+      <div class="version-note">BLE Tools v3.4 · คู่มือ v1.18 · Full b128 / Minimal 0.1.1 · ตั้งค่าครบทุกตัว · Bluetooth + USB Serial</div>
     </section>
 
     <div class="tabs" role="tablist">
@@ -73,6 +73,7 @@
             <button id="testDfu" class="alt">ทดสอบเชื่อมต่อ DFU (BLE)</button>
           </div>
           <p class="hint"><b>USB UF2:</b> กด Reset 2 ครั้ง → เลือกไดรฟ์ <code>NICENANO</code>/<code>TECHOBOOT</code> → หน้าเว็บจะเขียน <code>firmware.uf2</code> ให้เอง (Chrome/Edge บนคอมพิวเตอร์)</p>
+          <p class="hint"><b>Legacy DFU:</b> ใช้เมื่อ Secure BLE ขึ้น <code>No Services matching 0xFE59</code> — เลือก <code>AdaDFU</code> แล้วกด <b>Legacy DFU (BLE)</b>; เป็น protocol 0x1530 สำหรับ bootloader รุ่นเก่า</p>
           <div id="testStatus" class="status"></div>
           <div id="status" class="status">กำลังเตรียม…</div>
           <div class="bar"><div id="bar"></div></div>

@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
 import CRC32 from 'crc-32';
 import SecureDfu from 'web-bluetooth-dfu';
+import { legacyUpdate, LEGACY_DFU_SERVICE } from './legacy-dfu.js';
 
 const MANIFEST_URL = 'https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/latest.json';
 
@@ -71,10 +72,12 @@ export function initUpdater() {
           <span class="ver">${d.version}</span>
         </div>
         <div class="device-sub">DFU .zip · SHA256 ${d.sha256.slice(0, 12)}…</div>
-        <button data-key="${key}">Connect &amp; Update (BLE)</button>
+        <button data-key="${key}">Secure BLE</button>
+        <button class="alt" data-legacy="${key}">Legacy DFU (BLE)</button>
         <button class="alt" data-usb="${key}">USB UF2</button>
       `;
       card.querySelector('button[data-key]').addEventListener('click', () => update(d));
+      card.querySelector('button[data-legacy]').addEventListener('click', () => updateLegacy(d));
       card.querySelector('button[data-usb]').addEventListener('click', () => updateUsb(d));
       devicesEl.appendChild(card);
     }
@@ -244,6 +247,54 @@ export function initUpdater() {
       log('USB DFU error: ' + (e && e.stack ? e.stack : e));
     } finally {
       if (port) { try { await port.close(); } catch {} }
+      busy = false;
+      devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    }
+  }
+
+
+  async function updateLegacy(deviceInfo) {
+    if (busy) return;
+    if (!navigator.bluetooth) {
+      setStatus('เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth — ใช้ Chrome/Edge', 'err');
+      return;
+    }
+    busy = true;
+    barEl.style.width = '0%';
+    progressEl.textContent = '';
+    devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    try {
+      setStatus('เลือก AdaDFU (Legacy DFU) ในหน้าต่าง Bluetooth…');
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ services: [LEGACY_DFU_SERVICE] }, { namePrefix: 'AdaDFU' }],
+        optionalServices: [LEGACY_DFU_SERVICE],
+      });
+      log('Legacy DFU device: ' + (device.name || device.id));
+
+      setStatus('ดาวน์โหลดและตรวจแพ็กเกจ…');
+      const zipBuf = await fetchPackage(deviceInfo.dfu);
+      const actual = await sha256(zipBuf);
+      if (deviceInfo.sha256 && actual !== deviceInfo.sha256) {
+        throw new Error(`SHA256 ไม่ตรง (ได้ ${actual.slice(0, 16)}…)`);
+      }
+      const { image } = await parsePackage(zipBuf);
+      log(`Legacy image: ${image.byteLength} bytes`);
+
+      setStatus('กำลังอัปเดต Legacy DFU — ห้ามปิดหน้าหรือออกจากระยะ');
+      await legacyUpdate(device, image, {
+        log,
+        progress: (current, total) => setProgress(current, total),
+      });
+      setProgress(1, 1);
+      setStatus('อัปเดต Legacy DFU เสร็จ! บอร์ดจะรีสตาร์ท', 'ok');
+    } catch (e) {
+      let m = e && e.message ? e.message : String(e);
+      if (m.includes('No Services matching') || m.includes('not found')) {
+        m = 'ไม่พบ Legacy DFU service 0x1530 — ตรวจว่าเลือก AdaDFU และบอร์ดอยู่ในโหมด OTA';
+      }
+      setStatus('Legacy DFU ล้มเหลว: ' + m, 'err');
+      log('Legacy DFU error: ' + (e && e.stack ? e.stack : e));
+    } finally {
       busy = false;
       devicesEl.querySelectorAll('button').forEach((b) => (b.disabled = false));
     }
