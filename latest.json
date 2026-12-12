@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b127",
+  "version": "1.0.0-b128",
   "released": "2026-12-12",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "Profile row next to Sleep in main menu; touch NOPULL; RX popup; Clock; USB UF2",
+  "notes": "LPCOMP fallback re-sleep (no all-night wake), wake reason in status; profile row; touch NOPULL; RX popup",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b127",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b127-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b127-s140v6.uf2",
-    "sha256": "430467cc3468dcb57fbc1b0218df1e6cff60d0287b5fc58b3e45461f8c600b17"
+    "version": "1.0alpha-b128",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128-s140v6.uf2",
+    "sha256": "c0f30881c191d84c46c1547bf58771032dbdadaf42ebc13469538123b431cc40"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b127",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b127-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b127.uf2",
-    "sha256": "0002b398d947858e9de418c8529f29f207937da12b64c6e87616efe6965fd88b"
+    "version": "1.0alpha-b128",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128.uf2",
+    "sha256": "b85227fec14b1461f0767f5525296f0cc64d53395a7e63fad1fbe5d80bd2f954"
   },
   "min": {
     "label": "Minimal (0.1.1)",

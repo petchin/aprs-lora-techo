@@ -379,6 +379,7 @@ export function initConfig() {
   function applyStatus(st) {
     if (!st) return;
     setStats('cfgFw', `${st.version || '?'} · ${st.build || ''}`);
+    if (st.power && st.power.wake) setStats('cfgWake', st.power.wake);
     if (st.ble) {
       const b = st.ble;
       let txt;
