@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b130",
+  "version": "1.0.0-b131",
   "released": "2026-12-13",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "All profiles use E23BMY-12 (SSID 0); motorcycle icon /<; Bluetooth shortcut; profile Back row",
+  "notes": "Boot splash shows build number (b131); all profiles E23BMY-12; motorcycle; Bluetooth shortcut; profile Back",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b130",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b130-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b130-s140v6.uf2",
-    "sha256": "c93a287cb2c362335f096f390d21da6ff24c7f090f668d7231dec9539e9d838a"
+    "version": "1.0alpha-b131",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131-s140v6.uf2",
+    "sha256": "e3a03a2c325e116b41376a848df14ad9207aec94fed1b78ad629e6c002809c84"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b130",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b130-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b130.uf2",
-    "sha256": "542010949ce4abf537f2983d9698457fb1d256508683e05be493c6c9a6304aba"
+    "version": "1.0alpha-b131",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131.uf2",
+    "sha256": "9b82c1cfca7900fffe6e8516d3a3ad2da73d3a53cbe68ef3c0d79d389bacbf25"
   },
   "min": {
     "label": "Minimal (0.1.1)",
