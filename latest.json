@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b128",
-  "released": "2026-12-12",
+  "version": "1.0.0-b129",
+  "released": "2026-12-13",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "LPCOMP fallback re-sleep (no all-night wake), wake reason in status; profile row; touch NOPULL; RX popup",
+  "notes": "Motorcycle profile icon /<; Bluetooth ON/OFF shortcut after Profile; fallback re-sleep; RX popup",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b128",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128-s140v6.uf2",
-    "sha256": "c0f30881c191d84c46c1547bf58771032dbdadaf42ebc13469538123b431cc40"
+    "version": "1.0alpha-b129",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b129-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b129-s140v6.uf2",
+    "sha256": "142e5b0b53297cd63871b975e3e3f18cca4aa0b73da367890c4d3dc5086f4734"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b128",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b128.uf2",
-    "sha256": "b85227fec14b1461f0767f5525296f0cc64d53395a7e63fad1fbe5d80bd2f954"
+    "version": "1.0alpha-b129",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b129-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b129.uf2",
+    "sha256": "cddd21e2169a680a7d258a86f73483c8a1e60595cd3a70b81c30b018d0f554f2"
   },
   "min": {
     "label": "Minimal (0.1.1)",
