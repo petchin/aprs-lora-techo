@@ -10,7 +10,7 @@ const BW_OPTIONS = [
 ];
 
 const PROFILE_NAMES = ['สถานี / Digi (Fixed)', 'เดิน (Walking)', 'มอเตอร์ไซค์ (Motorcycle)', 'รถ (Car)'];
-const PROFILE_DEFAULT_SSID = [0, 7, 8, 5];
+const PROFILE_DEFAULT_SSID = [0, 0, 0, 0];
 const PROFILE_DEFAULT_SYMBOL = ['/#', '/[', '/<', '/>'];
 
 // ★ ครบทุกคีย์ที่ firmware ยอมรับผ่าน config protocol (ยกเว้น tocall ที่ถูกล็อก
@@ -212,7 +212,7 @@ export function initConfig() {
       <div class="cfgprofile">
         <h4>โปรไฟล์ ${i} — ${PROFILE_NAMES[i]}</h4>
         <div class="cfggrid">
-          <label>SSID <span class="hint">0 = ใช้ callsign หลัก, 1–15 = แทน SSID</span><input type="number" min="0" max="15" step="1" data-profile="${i}" data-pkey="ssid" value="${PROFILE_DEFAULT_SSID[i]}" /></label>
+          <label>SSID <span class="hint">0 = ใช้ callsign หลัก (E23BMY-12); 1–15 = แทน SSID</span><input type="number" min="0" max="15" step="1" data-profile="${i}" data-pkey="ssid" value="${PROFILE_DEFAULT_SSID[i]}" /></label>
           <label>Slow (s) <input type="number" min="0" max="3600" step="1" data-profile="${i}" data-pkey="slowSec" value="0" /></label>
           <label>Fast (s) <input type="number" min="0" max="3600" step="1" data-profile="${i}" data-pkey="fastSec" value="0" /></label>
           <label>Dist (m) <input type="number" min="0" max="5000" step="10" data-profile="${i}" data-pkey="distM" value="0" /></label>
