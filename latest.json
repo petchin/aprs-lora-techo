@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b131",
-  "released": "2026-12-13",
+  "version": "1.0.0-b132",
+  "released": "2026-12-14",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "Boot splash shows build number (b131); all profiles E23BMY-12; motorcycle; Bluetooth shortcut; profile Back",
+  "notes": "5 profiles (Fixed/Walking/Bicycle/Car/Motorcycle); persistent profile/BLE/GPS header icons; cleaner splash with smaller build number",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b131",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131-s140v6.uf2",
-    "sha256": "e3a03a2c325e116b41376a848df14ad9207aec94fed1b78ad629e6c002809c84"
+    "version": "1.0alpha-b132",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b132-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b132-s140v6.uf2",
+    "sha256": "f0e0088de65731d17c4200e351650b705c309ba821e478cc8f6cd78a341e7e8e"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b131",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b131.uf2",
-    "sha256": "9b82c1cfca7900fffe6e8516d3a3ad2da73d3a53cbe68ef3c0d79d389bacbf25"
+    "version": "1.0alpha-b132",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b132-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b132.uf2",
+    "sha256": "5e8de4ef4b49e040eab7d60d8358bc3588ed051918efffef299d0196e1657665"
   },
   "min": {
     "label": "Minimal (0.1.1)",

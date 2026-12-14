@@ -9,9 +9,9 @@ const BW_OPTIONS = [
   { value: '500', label: '500 kHz' },
 ];
 
-const PROFILE_NAMES = ['สถานี / Digi (Fixed)', 'เดิน (Walking)', 'มอเตอร์ไซค์ (Motorcycle)', 'รถ (Car)'];
-const PROFILE_DEFAULT_SSID = [0, 0, 0, 0];
-const PROFILE_DEFAULT_SYMBOL = ['/#', '/[', '/<', '/>'];
+const PROFILE_NAMES = ['สถานี / Digi (Fixed)', 'เดิน (Walking)', 'จักรยาน (Bicycle)', 'รถ (Car)', 'มอเตอร์ไซค์ (Motorcycle)'];
+const PROFILE_DEFAULT_SSID = [0, 0, 0, 0, 0];
+const PROFILE_DEFAULT_SYMBOL = ['/#', '/[', '/b', '/>', '/<'];
 
 // ★ ครบทุกคีย์ที่ firmware ยอมรับผ่าน config protocol (ยกเว้น tocall ที่ถูกล็อก
 //   โดยเจตนา และ sotaRecent/sotaLast ที่เป็นค่าที่ firmware เขียนเอง)
@@ -84,11 +84,12 @@ const CFG_GROUPS = [
       { key: 'trackerIntervalSecs', label: 'Tracker interval', type: 'int', min: 10, max: 3600, step: 10, value: 120, help: 'วินาที' },
       { key: 'trackerMinDistanceM', label: 'Min distance', type: 'int', min: 0, max: 5000, step: 50, value: 150, help: 'เมตร (0 = ปิด)' },
       { key: 'trackerMinSpacing', label: 'Min spacing', type: 'int', min: 10, max: 120, step: 5, value: 30, help: 'วินาที' },
-      { key: 'smartBeaconPreset', label: 'โปรไฟล์ปัจจุบัน', type: 'select', numeric: 'int', value: '3', help: 'Walking/Motorcycle/Car — เปลี่ยนแล้ว SSID และไอคอนจะตามโปรไฟล์', options: [
+      { key: 'smartBeaconPreset', label: 'โปรไฟล์ปัจจุบัน', type: 'select', numeric: 'int', value: '3', help: 'Walking/Bicycle/Car/Motorcycle — เปลี่ยนแล้ว SSID และไอคอนจะตามโปรไฟล์', options: [
         { value: '0', label: 'No profile (fixed/digi)' },
         { value: '1', label: 'Walking' },
-        { value: '2', label: 'Motorcycle' },
+        { value: '2', label: 'Bicycle' },
         { value: '3', label: 'Car' },
+        { value: '4', label: 'Motorcycle' },
       ] },
       { key: 'sendAltitude', type: 'check', label: 'ส่งความสูง', checked: true },
       { key: 'gpsEco', type: 'check', label: 'GPS saver (duty-cycle)' },
@@ -208,7 +209,7 @@ export function initConfig() {
   }
 
   function renderProfiles() {
-    return `<div class="wide"><div class="cfgprofiles">` + [0, 1, 2, 3].map((i) => `
+    return `<div class="wide"><div class="cfgprofiles">` + [0, 1, 2, 3, 4].map((i) => `
       <div class="cfgprofile">
         <h4>โปรไฟล์ ${i} — ${PROFILE_NAMES[i]}</h4>
         <div class="cfggrid">
@@ -350,7 +351,7 @@ export function initConfig() {
       else el.value = cfg[key] ?? '';
     });
     const profiles = Array.isArray(cfg.profiles) ? cfg.profiles : [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       const p = profiles[i] || {};
       for (const k of ['ssid', 'slowSec', 'fastSec', 'distM', 'symbol']) {
         const el = document.querySelector(`[data-profile="${i}"][data-pkey="${k}"]`);
@@ -601,7 +602,7 @@ export function initConfig() {
       cfg[key] = v;
     });
 
-    cfg.profiles = [0, 1, 2, 3].map((i) => {
+    cfg.profiles = [0, 1, 2, 3, 4].map((i) => {
       const p = {};
       for (const k of ['ssid', 'slowSec', 'fastSec', 'distM']) {
         const el = document.querySelector(`[data-profile="${i}"][data-pkey="${k}"]`);
