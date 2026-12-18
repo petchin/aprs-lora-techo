@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b133",
+  "version": "1.0.0-b134",
   "released": "2026-12-18",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "Shutdown menu action + stay off when USB is plugged while sleeping; 5 profiles; persistent header icons",
+  "notes": "GNSS auto-reset after 5 min without fix; Shutdown menu + stay off on USB; 5 profiles; persistent icons",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b133",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b133-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b133-s140v6.uf2",
-    "sha256": "6d3a2a630be7905b8711497a84e73573bea1f78be0dae7346ea4e61740fc5d9e"
+    "version": "1.0alpha-b134",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134-s140v6.uf2",
+    "sha256": "b2518f9afca9c1de998680d0975d9c304b7f6082ac8494587be51e6af67ba6ef"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b133",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b133-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b133.uf2",
-    "sha256": "7092a4ec3fc712cacae18cfe02e6b7acac7597985d24a1a280f5763aacf4d3a4"
+    "version": "1.0alpha-b134",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134.uf2",
+    "sha256": "4ca5389f78db1e79c9a415f43c4eb71ed5aae2d95efdde2cfdf3f36e23bc17ed"
   },
   "min": {
     "label": "Minimal (0.1.1)",
