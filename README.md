@@ -14,7 +14,8 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 - Touch-pad backlight levels 25/50/75/100% outside menus
 - RX popup: callsign, packet type, distance and RSSI/SNR
 - Beacon comment includes `?RSSI`: the receiving nakhonthai ESP32APRS_LoRa iGate rewrites it to its real measured `[RSSI:-xx.xdBm]` (toggle in BLE Tools: ขอ RSSI จาก iGate ใน beacon)
-- Fix b138: RadioLib 7.7.1 packet RSSI byte bug (was always `-0.0 dBm`); screen + comment now show real RSSI
+- Fix b136: RadioLib 7.7.1 packet RSSI byte bug was always `-0.0 dBm` (screen now shows the real packet RSSI)
+- b138: Home/WX RSSI is live — packet RSSI for 30 s after a real RX, then the instantaneous channel RSSI sampled every 60 s (no longer frozen on the last packet)
 - Touch pad NOPULL fix (b134)
 - Web USB UF2 update: select the bootloader drive and write firmware.uf2
 - License: **GPL-3.0**
