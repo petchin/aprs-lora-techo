@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b137",
+  "version": "1.0.0-b138",
   "released": "2026-12-24",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "Beacon comment now asks the receiving iGate for its real signal report: sends ?RSSI, nakhonthai ESP32APRS_LoRa iGate rewrites it to [RSSI:-xx.xdBm]; local last-RX RSSI no longer in comment",
+  "notes": "Home/WX RSSI is now live: packet RSSI for 30s after a real RX, then instantaneous channel RSSI refreshed every 60s (no longer frozen on the last packet)",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b137",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137-s140v6.uf2",
-    "sha256": "8b0a456d265d481900f47405141af91404c09b846f01db610db3566c3f6adb10"
+    "version": "1.0alpha-b138",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b138-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b138-s140v6.uf2",
+    "sha256": "ae33ded8602ae8ac4e86cc986a8a42a57392c79a44fe7f972e74904c7e02bc46"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b137",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137.uf2",
-    "sha256": "dbc623770f9e72d2be30735962ebb31dfe606e26c04f8eee7621eb8bdbebda09"
+    "version": "1.0alpha-b138",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b138-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b138.uf2",
+    "sha256": "41fc152b141472e48c6b8e23a6b13a45f50bd46779e245a8ab149782b345d175"
   },
   "min": {
     "label": "Minimal (0.1.1)",
