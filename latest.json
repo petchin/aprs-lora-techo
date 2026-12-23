@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b134",
-  "released": "2026-12-18",
+  "version": "1.0.0-b135",
+  "released": "2026-12-23",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "GNSS auto-reset after 5 min without fix; Shutdown menu + stay off on USB; 5 profiles; persistent icons",
+  "notes": "Beacon comment now includes last-heard RSSI as [RSSI:-xx.xdBm] (green on aprs.fi); toggle rssiComment in web config",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b134",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134-s140v6.uf2",
-    "sha256": "b2518f9afca9c1de998680d0975d9c304b7f6082ac8494587be51e6af67ba6ef"
+    "version": "1.0alpha-b135",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b135-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b135-s140v6.uf2",
+    "sha256": "927e7e86bb3319e3760cb62c9283c9e451934f7baba681f9992447df55cde45e"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b134",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b134.uf2",
-    "sha256": "4ca5389f78db1e79c9a415f43c4eb71ed5aae2d95efdde2cfdf3f36e23bc17ed"
+    "version": "1.0alpha-b135",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b135-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b135.uf2",
+    "sha256": "2b2bac28fc0a9a6dcdfccdeab152614fa591cd7266ae2e074c94bc223cdd7a08"
   },
   "min": {
     "label": "Minimal (0.1.1)",
