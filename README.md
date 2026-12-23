@@ -13,8 +13,8 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 - Clock scene: large local date/time (UTC+7) plus UTC
 - Touch-pad backlight levels 25/50/75/100% outside menus
 - RX popup: callsign, packet type, distance and RSSI/SNR
-- Beacon comment includes last-heard RSSI as `[RSSI:-xx.xdBm]` (toggle in BLE Tools: ส่ง RSSI ล่าสุดใน beacon)
-- Fix b136: RadioLib 7.7.1 packet RSSI byte bug (was always `-0.0 dBm`); screen + comment now show real RSSI
+- Beacon comment includes `?RSSI`: the receiving nakhonthai ESP32APRS_LoRa iGate rewrites it to its real measured `[RSSI:-xx.xdBm]` (toggle in BLE Tools: ขอ RSSI จาก iGate ใน beacon)
+- Fix b137: RadioLib 7.7.1 packet RSSI byte bug (was always `-0.0 dBm`); screen + comment now show real RSSI
 - Touch pad NOPULL fix (b134)
 - Web USB UF2 update: select the bootloader drive and write firmware.uf2
 - License: **GPL-3.0**
@@ -29,17 +29,17 @@ Firmware, release files and BLE OTA channel for the **LilyGO T-Echo Plus**
 
 | Firmware | UF2 (USB drag & drop) | DFU ZIP (Serial / BLE OTA) |
 |---|---|---|
-| Full **S140 v6** (primary) | [Full-b136-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b136-s140v6.uf2) | [Full-b136-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b136-s140v6-dfu.zip) |
-| Full **S140 v7** (optional) | [Full-b136.uf2](firmware/APRS-TH-TEcho-Plus-Full-b136.uf2) | [Full-b136-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b136-dfu.zip) |
+| Full **S140 v6** (primary) | [Full-b137-s140v6.uf2](firmware/APRS-TH-TEcho-Plus-Full-b137-s140v6.uf2) | [Full-b137-s140v6-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b137-s140v6-dfu.zip) |
+| Full **S140 v7** (optional) | [Full-b137.uf2](firmware/APRS-TH-TEcho-Plus-Full-b137.uf2) | [Full-b137-dfu.zip](firmware/APRS-TH-TEcho-Plus-Full-b137-dfu.zip) |
 | Minimal (ESP32APRS_LoRa port) | [Min-0.1.1.uf2](firmware/APRS-TH-TEcho-Plus-Min-0.1.1.uf2) | [Min-0.1.1-dfu.zip](firmware/APRS-TH-TEcho-Plus-Min-0.1.1-dfu.zip) |
 
 SHA256:
 
 ```
-7f21c293e6bbf3413d72292171b6dde4bbbc4589bb23cdde0ea7520948a992e9  Full-b136-s140v6-dfu.zip
-f1815d7354fc00f163d54e2ab3e067cd89db14a622a1a2a63358f7abbb94fa5c  Full-b136-dfu.zip
-fce372ba8b4b55da3a72a47da156d5c4a8b49bab9ace1866c557f3165f75d321  Full-b136-s140v6.uf2
-721737a3ce22ff4a0f8a0e45e2e84394224223ee6adcfb52396da4ba1bdeb9be  Full-b136.uf2
+51446b45a6a3b0ce7b477e08faeb691ed25b4b929d735ce1251446322e9b2e8f  Full-b137-s140v6-dfu.zip
+93807b589b08d2ce2d1d5b12d7fd698d1b332f5c1c3a5cec61aefa9a48394384  Full-b137-dfu.zip
+8b0a456d265d481900f47405141af91404c09b846f01db610db3566c3f6adb10  Full-b137-s140v6.uf2
+dbc623770f9e72d2be30735962ebb31dfe606e26c04f8eee7621eb8bdbebda09  Full-b137.uf2
 3b572e9feddb527bc7201992e743c8946a26c37638ec418260595004d1e30cb8  Min-0.1.1-dfu.zip
 5ec789c5f190e165d26873f9a15a3424e2d3433291933398e68cd8c506b489c8  Min-0.1.1.uf2
 ```
@@ -110,7 +110,7 @@ config response. The grouped editor covers:
 
 ```bash
 python3 -m pip install --user adafruit-nrfutil
-adafruit-nrfutil dfu serial -pkg APRS-TH-TEcho-Plus-Full-b136-dfu.zip -p /dev/ttyACM0 -b 115200
+adafruit-nrfutil dfu serial -pkg APRS-TH-TEcho-Plus-Full-b137-dfu.zip -p /dev/ttyACM0 -b 115200
 ```
 
 ### 4. SWD / J-Link recovery

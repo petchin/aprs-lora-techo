@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "1.0.0-b136",
-  "released": "2026-12-23",
+  "version": "1.0.0-b137",
+  "released": "2026-12-24",
   "repo": "petchin/aprs-lora-techo",
-  "notes": "Fix RSSI always reading -0.0dBm (RadioLib 7.7.1 packet RSSI byte): screen and beacon [RSSI:-xx.xdBm] now show the real value; invalid 0 omitted",
+  "notes": "Beacon comment now asks the receiving iGate for its real signal report: sends ?RSSI, nakhonthai ESP32APRS_LoRa iGate rewrites it to [RSSI:-xx.xdBm]; local last-RX RSSI no longer in comment",
   "full": {
     "label": "Full (S140 v6, primary)",
-    "version": "1.0alpha-b136",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b136-s140v6-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b136-s140v6.uf2",
-    "sha256": "fce372ba8b4b55da3a72a47da156d5c4a8b49bab9ace1866c557f3165f75d321"
+    "version": "1.0alpha-b137",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137-s140v6-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137-s140v6.uf2",
+    "sha256": "8b0a456d265d481900f47405141af91404c09b846f01db610db3566c3f6adb10"
   },
   "full_v7": {
     "label": "Full (S140 v7, optional)",
-    "version": "1.0alpha-b136",
-    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b136-dfu.zip",
-    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b136.uf2",
-    "sha256": "721737a3ce22ff4a0f8a0e45e2e84394224223ee6adcfb52396da4ba1bdeb9be"
+    "version": "1.0alpha-b137",
+    "dfu": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137-dfu.zip",
+    "uf2": "https://raw.githubusercontent.com/petchin/aprs-lora-techo/main/firmware/APRS-TH-TEcho-Plus-Full-b137.uf2",
+    "sha256": "dbc623770f9e72d2be30735962ebb31dfe606e26c04f8eee7621eb8bdbebda09"
   },
   "min": {
     "label": "Minimal (0.1.1)",

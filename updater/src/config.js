@@ -107,7 +107,7 @@ const CFG_GROUPS = [
     fields: [
       { key: 'wxSensorActive', type: 'check', label: 'เปิด BME280 / ส่ง WX', checked: true },
       { key: 'sendBatteryTelemetry', type: 'check', label: 'ส่ง telemetry แบตเตอรี่', checked: true },
-      { key: 'rssiComment', type: 'check', label: 'ส่ง RSSI ล่าสุดใน beacon ([RSSI:-xx.xdBm])', checked: true },
+      { key: 'rssiComment', type: 'check', label: 'ขอ RSSI จาก iGate ใน beacon (ส่ง ?RSSI → ขึ้น [RSSI:-xx.xdBm])', checked: true },
       { key: 'wxIntervalMin', label: 'WX interval', type: 'int', min: 0, max: 720, step: 15, value: 55, help: 'นาที (0 = ส่งมือเท่านั้น)' },
       { key: 'telemetryIntervalMin', label: 'Telemetry interval', type: 'int', min: 0, max: 720, step: 15, value: 53, help: 'นาที (0 = ส่งมือเท่านั้น)' },
       { key: 'temperatureCorrection', label: 'Probe correction', type: 'float', min: -5, max: 5, step: 0.1, value: 0, help: '°C' },
